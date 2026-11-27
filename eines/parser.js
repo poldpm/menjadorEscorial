@@ -58,7 +58,9 @@ function parsejarMenu(text) {
   // 5. Postres i kcal des de la graella (en ordre, dia a dia)
   var claus = Object.keys(dies).sort();
   var actius = claus.filter(function (k) { return dies[k].primer || dies[k].segon; });
-  var postres = graella.match(/\bPa (?:blanc\/integral|integral|blanc|sense gluten|sense lactosa|\S+) i (?:fruita fresca|iogurt(?: natural| de soja| sense lactosa)?|\S+ \S+)/g) || [];
+  // Els rètols que el PDF escriu en MAJÚSCULES ("BONES FESTES!!!", "MENÚ NADAL")
+  // de vegades cauen enmig de la fila de postres i la partien pel mig.
+  var postres = treureRetols(graella).match(/\bPa (?:blanc\/integral|integral|blanc|sense gluten|sense lactosa|\S+) i (?:fruita fresca|iogurt(?: natural| de soja| sense lactosa)?|\S+ \S+)(?: s\/\S+)?/g) || [];
   if (postres.length === actius.length) actius.forEach(function (k, i) { if (!dies[k].postres) dies[k].postres = postres[i]; });
   var kcal = (graella.match(/Kcal: ([\d.,]+)/g) || []).map(function (s) { return Math.round(parseFloat(s.replace('Kcal: ', '').replace(',', '.'))); });
   if (kcal.length === claus.length) claus.forEach(function (k, i) { if (kcal[i] > 0) dies[k].kcal = kcal[i]; });
@@ -162,6 +164,21 @@ function treureAllergens(s) {
   var MAJ = "[A-ZÀÁÈÉÍÏÒÓÚÜÇÑ][A-ZÀÁÈÉÍÏÒÓÚÜÇÑ0-9·’-]+";
   var re = new RegExp("(?:^|\\s)" + MAJ + "(?:\\s+" + MAJ + ")+(?=\\s|$)", "g");
   return String(s).replace(re, " ").replace(/\s{2,}/g, " ").trim();
+}
+
+/**
+ * Treu els rètols que el PDF escriu en MAJÚSCULES ("BONES FESTES!!!",
+ * "MENÚ NADAL", "FESTIU"...). De vegades cauen enmig de la fila de postres
+ * ("Pa sense gluten FESTES!!! i fruita fresca") i la partien pel mig, i
+ * aleshores es perdien les postres de tot el mes.
+ * Els noms dels plats i de les postres no van mai en majúscules.
+ * Només es fa servir per llegir la fila de postres.
+ */
+function treureRetols(s) {
+  return String(s).split(' ').filter(function (p) {
+    var l = p.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, '');
+    return !(l.length >= 2 && l === l.toUpperCase() && l !== l.toLowerCase());
+  }).join(' ').replace(/\s{2,}/g, ' ').trim();
 }
 
 // El llistat talla els noms llargs: els completem amb la graella
