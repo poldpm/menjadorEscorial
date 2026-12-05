@@ -478,10 +478,32 @@ function parsejarMenu(text) {
   // 5. Postres i kcal des de la graella (en ordre, dia a dia)
   var claus = Object.keys(dies).sort();
   var actius = claus.filter(function (k) { return dies[k].primer || dies[k].segon; });
-  // Els rètols que el PDF escriu en MAJÚSCULES ("BONES FESTES!!!", "MENÚ NADAL")
-  // de vegades cauen enmig de la fila de postres i la partien pel mig.
-  var postres = treureRetols(graella).match(/\bPa (?:blanc\/integral|integral|blanc|sense gluten|sense lactosa|\S+) i (?:fruita fresca|iogurt(?: natural| de soja| sense lactosa)?|\S+ \S+)(?: s\/\S+)?/g) || [];
-  if (postres.length === actius.length) actius.forEach(function (k, i) { if (!dies[k].postres) dies[k].postres = postres[i]; });
+  var diesAmbPlats = function (setmana) {
+    var r = [];
+    for (var j = 0; j < 5; j++) {
+      var kk = new Date(dilluns1.getTime() + (setmana * 7 + j) * 86400000).toISOString().slice(0, 10);
+      if (dies[kk] && (dies[kk].primer || dies[kk].segon)) r.push(kk);
+    }
+    return r;
+  };
+  // Les postres s'assignen setmana a setmana. Si una fila queda mal llegida,
+  // només es perden les postres d'aquella setmana i no les de tot el mes,
+  // que és el que passava el desembre de 2026 amb el sense gluten, el sense
+  // lactosa i el sense PLV: tot el mes sense postres i sense dir-ne res.
+  var blocs = blocsDeLaGraella(graella);
+  var setmanes = hits.reduce(function (m, x) { return Math.max(m, x.s); }, 0);
+  if (blocs.length === setmanes) {
+    blocs.forEach(function (bloc, setmana) {
+      var trobades = postresDeLaFila(bloc);
+      var dd = diesAmbPlats(setmana);
+      // si no n'hi ha una per dia, no hi ha manera de saber quina va on
+      if (trobades.length === dd.length) dd.forEach(function (k, i) { if (!dies[k].postres) dies[k].postres = trobades[i]; });
+    });
+  } else {
+    // No reconec les setmanes a la graella: ho provo tot de cop, com abans.
+    var postres = postresDeLaFila(graella);
+    if (postres.length === actius.length) actius.forEach(function (k, i) { if (!dies[k].postres) dies[k].postres = postres[i]; });
+  }
   var kcal = (graella.match(/Kcal: ([\d.,]+)/g) || []).map(function (s) { return Math.round(parseFloat(s.replace('Kcal: ', '').replace(',', '.'))); });
   if (kcal.length === claus.length) claus.forEach(function (k, i) { if (kcal[i] > 0) dies[k].kcal = kcal[i]; });
 
@@ -527,12 +549,28 @@ var TALL = /^(?:Llistat|Kcal|Pots|Els|La|El|Men[úu]|Pa|Setmana|Dieta|Fruita|Enc
  * ho escriu en majúscules, mentre siguin majúscules; si no, mentre siguin
  * minúscules. Els noms dels plats comencen amb majúscula, i així no s'hi colen.
  */
-function notesDeLaGraella(graella) {
+/**
+ * Parteix la graella en blocs, un per setmana. El que separa una setmana de
+ * la següent són les files de números dels dies ("23 24 25 26 27").
+ */
+function blocsDeLaGraella(graella) {
   var blocs = String(graella).split(/\s(?=\d{2} \d{2} \d{2} \d{2} \d{2}\s)/);
   // El primer tros només és capçalera si no comença ja amb una fila de números.
   if (blocs.length > 1 && !/^\d{2} \d{2} \d{2} \d{2} \d{2}\s/.test(blocs[0])) blocs = blocs.slice(1);
+  return blocs;
+}
 
-  return blocs.map(function (b) {
+/**
+ * La fila de postres d'un tros de graella ("Pa blanc/integral i fruita fresca").
+ * Els rètols que el PDF escriu en MAJÚSCULES ("BONES FESTES!!!", "MENÚ NADAL")
+ * de vegades cauen enmig de la fila i la partien pel mig: es treuen abans.
+ */
+function postresDeLaFila(bloc) {
+  return treureRetols(bloc).match(/\bPa (?:blanc\/integral|integral|blanc|sense gluten|sense lactosa|\S+) i (?:fruita fresca|iogurt(?: natural| de soja| sense lactosa)?|\S+ \S+)(?: s\/\S+)?/g) || [];
+}
+
+function notesDeLaGraella(graella) {
+  return blocsDeLaGraella(graella).map(function (b) {
     var pla = String(b).replace(/\s+/g, ' ');
     var m = pla.match(ESPECIALS);
     if (!m) return '';

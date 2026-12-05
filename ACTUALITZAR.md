@@ -126,3 +126,8 @@ Coses que ja han passat i que el lector contempla:
 - El número de setmana surt partit pel títol (`Setmana (no 1 e Dilluns`).
 - El nom del plat queda tallat al llistat i es completa amb la graella de dalt.
 - L'etiqueta de la dieta (`Basal`, `Sin gluten`...) va enganxada a cada plat.
+- Els rètols en majúscules (`BONES FESTES!!!`) cauen enmig de la fila de postres.
+  Les postres s'assignen setmana a setmana: si una fila no quadra, només es perden
+  les d'aquella setmana. Abans es perdien les de tot el mes sense dir-ne res, i això
+  va deixar el desembre de 2026 sense postres al sense gluten, sense lactosa i sense
+  PLV. Ara `estat` i `afegeix` avisen quan hi ha dies amb plats i sense postres.

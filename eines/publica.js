@@ -107,6 +107,25 @@ function estat() {
       ? 'Pendent: el mes vinent (' + vinent + ') encara no hi és. Mira si ja han penjat els PDF.'
       : 'El mes vinent (' + vinent + ') ja hi és.');
   }
+  // Una fila de postres mal llegida no deixa la web en blanc, i per això es pot
+  // passar per alt un mes sencer (desembre de 2026: tres dietes sense postres).
+  var mesAra = mesClau(ara, 0);
+  var faltenPostres = {};
+  dies.filter(function (k) { return k.slice(0, 7) >= mesAra; }).forEach(function (k) {
+    Object.keys(d.dies[k]).forEach(function (c) {
+      var p = d.dies[k][c];
+      if (!p.primer && !p.segon) return;
+      var id = k.slice(0, 7) + ' ' + c;
+      faltenPostres[id] = faltenPostres[id] || 0;
+      if (!p.postres) faltenPostres[id]++;
+    });
+  });
+  var dolents = Object.keys(faltenPostres).filter(function (id) { return faltenPostres[id] > 0; }).sort();
+  if (dolents.length) {
+    console.log('\nAVÍS: hi ha dies amb plats però sense postres. Mira el PDF: si hi són,');
+    console.log('el lector les ha perdudes i cal tornar a publicar aquestes dietes.');
+    dolents.forEach(function (id) { console.log('  · ' + id + ': ' + faltenPostres[id] + ' dies'); });
+  }
   if (edat > 40) console.log('AVÍS: fa més de 40 dies que no s\'actualitza.');
   process.exitCode = (faltaActual || edat > 40) ? 1 : 0;
 }
@@ -155,6 +174,14 @@ function afegeix() {
   desar(d);
   console.log('PUBLICAT  ' + a.clau + '  ' + MESOS[r.mes] + ' ' + r.any +
               '  (' + Object.keys(r.dies).length + ' dies, ' + nous + ' de nous)');
+  var sensePostres = Object.keys(r.dies).filter(function (dia) {
+    var p = r.dies[dia];
+    return (p.primer || p.segon) && !p.postres;
+  });
+  if (sensePostres.length) {
+    console.log('AVÍS: ' + sensePostres.length + ' dies s\'han publicat sense postres.');
+    console.log('Si al PDF hi surten, el lector les ha perdudes: mira eines/parser.js.');
+  }
 }
 
 // ---------- nota ----------
