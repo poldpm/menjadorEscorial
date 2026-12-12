@@ -43,7 +43,8 @@ un contacte o un enllaç inventats.
 
 La pàgina ja porta una política de contingut que només deixa carregar coses del
 mateix domini. Hi ha tres capçaleres més que no es poden posar des del HTML i que
-ha d'afegir el servidor. Amb Apache, al `.htaccess` de la carpeta:
+ha d'afegir el servidor. Teniu el fitxer sencer a punt a
+`servidor/htaccess-per-a-la-carpeta.txt`; el resum és:
 
 ```apache
 Header always set X-Frame-Options "DENY"
@@ -77,6 +78,12 @@ Quan la pàgina passi al domini de l'escola, **el menus.json ha d'arribar fins
 allà**. Si no, la web es quedarà congelada en el mes que s'hi hagi pujat. Hi ha
 dues maneres:
 
+El web de l'escola és un WordPress (escorialvic.org). Les seves regles de
+reescriptura deixen passar els fitxers i les carpetes que existeixen de debò,
+o sigui que una carpeta amb fitxers reals, com ja passa amb `/eines`, se
+serveix directament sense que WordPress la toqui. I com que hi ha WordPress,
+hi ha PHP: l'opció A és possible.
+
 ### Opció A (recomanada): el servidor de l'escola rep el fitxer
 
 El mateix Apps Script, després de publicar a GitHub, n'envia una còpia al
@@ -97,6 +104,35 @@ El fitxer PHP només accepta POST, només escriu en una ruta fixa que està escr
 dins del propi fitxer, comprova la clau i es nega a desar res que no sembli un
 menus.json de debò. Si alguna cosa falla, els menús ja són publicats a GitHub
 igualment i només arriba un avís per correu.
+
+**El funcionament no canvia gens.** L'Apps Script segueix llegint els PDF del
+Drive i publicant a GitHub exactament igual que ara. L'única cosa que s'hi
+afegeix és que, en acabar, n'envia una còpia al servidor de l'escola. GitHub
+continua sent l'original: si el servidor de l'escola no respon, els menús ja són
+publicats i no es perd res.
+
+### L'enllaç que ja circula
+
+En moure la pàgina, l'adreça canvia. Les històries d'Instagram i els missatges
+que ja s'han enviat apunten a l'antiga. **No esborreu la pàgina de GitHub:**
+deixeu-hi un `index.html` que redirigeixi a la nova adreça, i tot el que ja
+circula continuarà funcionant.
+
+```html
+<!doctype html><html lang="ca"><head><meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url=https://www.escorialvic.org/menjador/">
+<title>Menú del menjador</title></head>
+<body><p>El menú del menjador s'ha mogut a
+<a href="https://www.escorialvic.org/menjador/">escorialvic.org/menjador</a>.</p>
+</body></html>
+```
+
+### Capçaleres de la carpeta
+
+A `servidor/htaccess-per-a-la-carpeta.txt` hi ha el contingut per al `.htaccess`
+de la carpeta de la web: les capçaleres de seguretat, el temps que els
+navegadors poden guardar els menús i les tipografies, i que no es pugui llistar
+la carpeta.
 
 ### Opció B: la web llegeix el fitxer de GitHub
 
