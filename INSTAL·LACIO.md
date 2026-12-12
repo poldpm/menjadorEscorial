@@ -1,5 +1,22 @@
 # Com publicar aquesta web al domini de l'escola
 
+> **Com s'ha fet (12/12/2026, decisions d'en Pol)**
+>
+> - Adreça: **`https://www.escorialvic.org/menu-menjador/`**. `/menjador` no:
+>   és la pàgina del WordPress que explica el servei, i es trencaria.
+> - Es publica com les altres apps de l'escola: el paquet va a l'equip d'IA
+>   (`poldpm/apps-rebudes#23`), que el porta a `poldpm/web-escola`
+>   (`apps/menu-menjador/`), i en Pol l'aprova a Publicacions.
+> - Els menús nous hi arriben **sols, cada hora**: a `web-escola`, la tasca
+>   `actualitza-menus.yml` baixa el `menus.json` d'aquest repositori, el
+>   comprova (`eines/valida-menus.js`) i puja només aquest fitxer. L'Apps
+>   Script no canvia: continua desant aquí. Per això l'opció A d'aquí sota
+>   (el PHP) ja no cal.
+> - Aquest repositori es queda públic (excepció a la norma S12 acceptada per en
+>   Pol): no té dades ni claus, i el seu GitHub Pages porta l'enllaç antic.
+> - Quan la nova adreça funcioni, l'`index.html` d'aquí passa a redirigir-hi
+>   (vegeu «L'enllaç que ja circula»).
+
 Pàgina del servei de menjador de Vedruna Escorial Vic. És HTML, CSS i JavaScript
 normals: no necessita cap servidor d'aplicacions, ni base de dades, ni cap
 servei de pagament.
@@ -122,10 +139,10 @@ circula continuarà funcionant.
 
 ```html
 <!doctype html><html lang="ca"><head><meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=https://www.escorialvic.org/menjador/">
+<meta http-equiv="refresh" content="0; url=https://www.escorialvic.org/menu-menjador/">
 <title>Menú del menjador</title></head>
 <body><p>El menú del menjador s'ha mogut a
-<a href="https://www.escorialvic.org/menjador/">escorialvic.org/menjador</a>.</p>
+<a href="https://www.escorialvic.org/menu-menjador/">escorialvic.org/menu-menjador</a>.</p>
 </body></html>
 ```
 
@@ -147,7 +164,7 @@ contingut per deixar-ho passar.
 L'etiqueta `og:image` de l'`index.html` porta l'adreça sencera de `portada.png`,
 perquè alguns serveis (WhatsApp, per exemple) no entenen les adreces relatives.
 **Quan la pàgina passi al domini de l'escola, canvieu-la** (per exemple a
-`https://escorialvic.org/menjador/portada.png?v=2`). El `?v=` serveix perquè
+`https://www.escorialvic.org/menu-menjador/portada.png?v=2`). El `?v=` serveix perquè
 WhatsApp i companyia tornin a baixar la imatge quan canvia: si refeu la
 portada, pugeu-ne el número.
 
