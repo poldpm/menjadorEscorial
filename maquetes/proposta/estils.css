@@ -1,0 +1,161 @@
+/* Proposta · Menú del menjador · Vedruna Escorial Vic
+   Titillium Web és la tipografia recomanada per la marca Vedruna.
+   Atkinson Hyperlegible, per als textos llargs i petits.
+   Tot servit des d'aquest mateix domini. */
+
+@font-face{font-family:"Titillium Web";font-style:normal;font-weight:400;font-display:swap;src:url("../../tipografies/titillium-web-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Titillium Web";font-style:normal;font-weight:600;font-display:swap;src:url("../../tipografies/titillium-web-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Titillium Web";font-style:normal;font-weight:700;font-display:swap;src:url("../../tipografies/titillium-web-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("../../tipografies/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("../../tipografies/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2")}
+
+:root{
+  --granat:#810023;
+  --granat-fosc:#6B1728;
+  --vermell:#E0003F;          /* només accent: la marca d'avui */
+  --rosa:#FDF2F4;
+  --tinta:#1D1A1B;
+  --gris:#5F585B;             /* 7,0:1 sobre blanc */
+  --linia:#E6E1E2;
+  --paper:#fff;
+  --marca:"Titillium Web", system-ui, sans-serif;
+  --text:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* escala 1,25 */
+  --t-1:.8125rem; --t0:1rem; --t1:1.25rem; --t2:1.5625rem; --t3:1.95rem;
+  --marge:20px;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--tinta);font:17px/1.5 var(--text);-webkit-font-smoothing:antialiased}
+p,h1,h2,ol,dl,dd,fieldset{margin:0;padding:0}
+button,input{font:inherit;color:inherit}
+a{color:var(--granat)}
+:focus-visible{outline:3px solid var(--granat);outline-offset:2px}
+.proper :focus-visible{outline-color:#fff}
+.ocult{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.amplada{width:100%;max-width:1180px;margin:0 auto;padding-left:var(--marge);padding-right:var(--marge)}
+
+/* ---------- capçalera: només el nom, la resta és contingut ---------- */
+.cap{border-bottom:1px solid var(--linia)}
+.cap .amplada{padding-top:16px;padding-bottom:14px}
+.escola{font:600 var(--t-1)/1.2 var(--marca);color:var(--gris)}
+h1{font:700 var(--t1)/1.15 var(--marca);color:var(--granat);margin-top:2px}
+
+.graella{padding-left:0;padding-right:0}
+
+/* ---------- el pròxim dinar ---------- */
+.proper{background:var(--granat-fosc);color:#fff;padding:22px var(--marge) 24px}
+.quan{font:600 var(--t0)/1.3 var(--marca);color:rgba(255,255,255,.82)}
+.quan b{font-weight:700;color:#fff}
+.nota-avui{margin-top:6px;font:400 .94rem/1.4 var(--text);color:rgba(255,255,255,.82)}
+.plats{margin-top:14px}
+.plat{display:grid;grid-template-columns:64px 1fr;gap:0 12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.22);align-items:baseline}
+.plat dt{font:600 var(--t-1)/1.2 var(--marca);color:rgba(255,255,255,.75)}
+.plat dd{font:700 var(--t2)/1.12 var(--marca);letter-spacing:-.01em;text-wrap:balance}
+.plat.llarg dd{font-size:var(--t1);line-height:1.18}
+.plat.petit dd{font:400 var(--t0)/1.35 var(--text)}
+.plat.petit{padding:9px 0}
+.kcal{margin-top:10px;font:400 var(--t-1)/1.3 var(--text);color:rgba(255,255,255,.72)}
+.missatge{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22);font:700 var(--t2)/1.15 var(--marca);text-wrap:balance}
+.missatge + p{margin-top:8px;font:400 .94rem/1.4 var(--text);color:rgba(255,255,255,.82)}
+
+/* ---------- dieta ---------- */
+.dieta{border-bottom:1px solid var(--linia)}
+.dieta summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 var(--marge);cursor:pointer;font:400 var(--t0)/1.3 var(--marca)}
+.dieta summary::-webkit-details-marker{display:none}
+.dieta summary strong{font-weight:700;color:var(--granat)}
+.canvia{flex:none;font-weight:600;color:var(--granat);display:inline-flex;align-items:center;gap:6px}
+.canvia::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.dieta[open] .canvia::after{transform:translateY(2px) rotate(-135deg)}
+.dieta fieldset{border:0;padding:0 var(--marge) 10px}
+.opcio{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font:400 var(--t0)/1.25 var(--marca);border-top:1px solid var(--linia)}
+.opcio input{appearance:none;-webkit-appearance:none;margin:0;flex:none;width:20px;height:20px;border:2px solid var(--gris);border-radius:50%;display:grid;place-items:center}
+.opcio input::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--granat);transform:scale(0);transition:transform .15s}
+.opcio input:checked{border-color:var(--granat)}
+.opcio input:checked::before{transform:scale(1)}
+.opcio input:checked + span{font-weight:700;color:var(--granat)}
+
+.avis-dieta{display:flex;gap:10px;align-items:flex-start;background:var(--rosa);padding:14px var(--marge);border-bottom:1px solid #F3D9DF}
+.avis-dieta svg{flex:none;width:22px;height:22px;fill:var(--granat);margin-top:1px}
+.avis-dieta p{font-size:.95rem;line-height:1.4}
+.avis-dieta strong{color:var(--granat)}
+
+/* ---------- la setmana ---------- */
+.setmana{padding:22px var(--marge) 8px}
+.setmana-cap{display:flex;align-items:center;gap:12px}
+.setmana-cap h2{flex:1;font:700 1.125rem/1.2 var(--marca);color:var(--tinta)}
+.nav{flex:none;width:44px;height:44px;border:1.5px solid var(--linia);background:var(--paper);border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--granat)}
+.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){border-color:var(--granat)}
+.nav:disabled{color:#C9C2C4;cursor:default}
+.titols-taula{display:none}
+
+.dies{list-style:none;margin-top:14px}
+.dia{display:grid;grid-template-columns:52px 1fr;gap:0 14px;padding:14px 0;border-top:1px solid var(--linia);position:relative}
+.dia:last-child{border-bottom:1px solid var(--linia)}
+.qui{font-family:var(--marca);line-height:1}
+.qui small{display:block;font:600 var(--t-1)/1 var(--marca);color:var(--gris)}
+.qui b{display:block;font:700 var(--t3)/1 var(--marca);color:var(--granat);letter-spacing:-.02em;margin-top:3px}
+.qui i{display:inline-block;font-style:normal;font:700 .75rem/1 var(--marca);color:#fff;background:var(--vermell);padding:3px 6px 4px;margin-top:6px}
+.cos{min-width:0;align-self:center}
+.p1,.p2{font:600 1.0625rem/1.3 var(--marca)}
+.p2{margin-top:2px}
+.pst{margin-top:6px;font:400 .9rem/1.35 var(--text);color:var(--gris)}
+.sense{font:400 1rem/1.35 var(--text);color:var(--gris);align-self:center}
+.es{font:700 1.0625rem/1.3 var(--marca);color:var(--granat);align-self:center}
+/* Avui: una barra vermella al marge, no un bloc de color */
+.dia.avui::before{content:"";position:absolute;left:calc(var(--marge) * -1);top:-1px;bottom:-1px;width:5px;background:var(--vermell)}
+.dia.passat .qui b,.dia.passat .p1,.dia.passat .p2{color:var(--gris)}
+.dia.passat .p1,.dia.passat .p2{font-weight:400}
+.dia.festa .qui b{color:#8A8184}
+
+.buit{padding:28px 0;color:var(--gris);border-top:1px solid var(--linia)}
+.buit strong{display:block;font:700 var(--t1)/1.25 var(--marca);color:var(--tinta);margin-bottom:4px}
+
+/* ---------- peu ---------- */
+footer{padding-top:24px;padding-bottom:44px;display:grid;gap:16px;font-size:.9rem;color:var(--gris)}
+.accions{display:flex;flex-wrap:wrap;gap:10px}
+.boto{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--granat);border-radius:22px;background:transparent;color:var(--granat);font:700 var(--t0)/1 var(--marca);text-decoration:none;cursor:pointer}
+.boto.ple{background:var(--granat);color:#fff}
+.enllac-vist{padding:10px 12px;background:var(--rosa);font-size:.92rem;color:var(--tinta);word-break:break-all;user-select:all}
+.avis{font-size:.85rem;line-height:1.5}
+.legal{padding-top:14px;border-top:1px solid var(--linia);font-size:.82rem;line-height:1.55}
+.legal a{color:var(--gris)}
+
+/* ---------- tauleta: la setmana passa a ser una taula ---------- */
+@media (min-width:720px){
+  :root{--marge:32px}
+  h1{font-size:var(--t2)}
+  .setmana-cap h2{font-size:var(--t1)}
+  .plat dd{font-size:var(--t3)}
+  .plat.llarg dd{font-size:var(--t2)}
+  .plat{grid-template-columns:96px 1fr}
+  .titols-taula,.dia{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr);gap:0 20px}
+  .titols-taula{display:grid;margin-top:18px;font:600 var(--t-1)/1.2 var(--marca);color:var(--gris)}
+  .dies{margin-top:8px}
+  .cos{display:contents}
+  .p1,.p2,.pst{align-self:start}
+  .dia{padding:16px 0}
+  .p2{margin-top:0}
+  .pst{margin-top:0;font-size:.95rem}
+  .sense,.es{grid-column:2 / -1}
+}
+/* ---------- ordinador: el pròxim dinar fix a l'esquerra ---------- */
+@media (min-width:1040px){
+  .cap .amplada{padding-top:22px;padding-bottom:18px}
+  .graella{display:grid;grid-template-columns:400px minmax(0,1fr);gap:0 48px;padding:32px var(--marge) 0;align-items:start}
+  .esquerra{position:sticky;top:24px}
+  .proper{padding:28px 28px 30px}
+  .plat{grid-template-columns:80px 1fr}
+  .plat dd{font-size:var(--t2)}
+  .plat.llarg dd{font-size:var(--t1)}
+  .dieta summary,.dieta fieldset{padding-left:0;padding-right:0}
+  .avis-dieta{padding:14px 16px;border:0;margin-top:12px}
+  .setmana{padding:0}
+  .setmana-cap h2{font-size:var(--t2)}
+  .dia.avui::before{left:-20px}
+  footer{margin-top:40px;padding-top:28px;background:linear-gradient(var(--linia),var(--linia)) var(--marge) 0/calc(100% - 2 * var(--marge)) 1px no-repeat}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
