@@ -30,8 +30,9 @@ l'automatisme, no per a les famílies.
 A `index.html`, al peu, hi ha dues línies comentades. Ompliu-les i traieu-ne els\n`<!-- -->`:
 
 - `CORREU_O_TELEFON_DEL_MENJADOR` — a qui han d'escriure les famílies.
-- `ENLLAC_AVIS_LEGAL_DE_LESCOLA` — l'adreça real de l'avís legal i la política de
-  privacitat del web de l'escola.
+
+L'avís legal ja hi és i apunta a
+<https://escorialvic.org/Novaweb/Protocols/AvisLegal.pdf>.
 
 Mentre estiguin comentades no es veuen. És volgut: val més no dir res que donar
 un contacte o un enllaç inventats.
