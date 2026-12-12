@@ -134,6 +134,27 @@
     if (d.actualitzat) $('actualitzat').textContent = 'Actualitzat el ' + new Date(d.actualitzat).toLocaleDateString('ca', { day: 'numeric', month: 'long' }) + '.';
     pintarDietes();
     pintar();
+    baixarFinsAvui();
+  }
+
+  /** Al mòbil i a la tauleta, en obrir la pàgina, baixa sola fins al dia d'avui.
+      Només la primera vegada, si l'usuari encara no s'ha mogut i si avui no es
+      veu sencer a la pantalla. A l'ordinador la setmana ja hi cap tota. */
+  function baixarFinsAvui() {
+    if (window.innerWidth >= 1100) return;
+    var a = document.querySelector('.dia.avui');
+    if (!a) return;
+    var fet = false;
+    function baixa() {
+      if (fet || window.scrollY > 0) return;
+      fet = true;
+      var r = a.getBoundingClientRect();
+      if (r.top >= 0 && r.bottom <= window.innerHeight) return;
+      a.scrollIntoView({ block: 'start' });
+    }
+    // Esperem les tipografies, perquè no es mogui tot just després de baixar.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { requestAnimationFrame(baixa); });
+    else requestAnimationFrame(baixa);
   }
 
   function enllacNet() { return location.origin + location.pathname; }

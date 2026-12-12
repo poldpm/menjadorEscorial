@@ -83,7 +83,7 @@ h1{font:700 1.75rem/1.1 var(--lletra);letter-spacing:-.01em}
 .nota{font:700 1.25rem/1.25 var(--lletra);color:var(--granat)}
 
 /* avui: el dia que més es mira */
-.dia.avui{background:var(--granat-fosc);color:#fff}
+.dia.avui{background:var(--granat-fosc);color:#fff;scroll-margin-top:56px}
 .dia.avui .dia-num{color:#fff}
 .dia.avui .marca-avui{background:#fff;color:var(--vermell)}
 .dia.avui .plats dt{color:#F7C9D3}
