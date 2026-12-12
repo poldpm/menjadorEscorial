@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Prova B · Menú del menjador · Vedruna Escorial Vic</title>
+<meta name="theme-color" content="#6B1728">
+<link rel="icon" href="../../icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estils.css">
+</head>
+<body>
+
+<header>
+  <div class="cap">
+    <div class="titols">
+      <p class="escola">Vedruna Escorial Vic</p>
+      <h1>Menú del menjador</h1>
+    </div>
+    <label class="dieta" id="caixaDieta" hidden>
+      <span class="dieta-et">Dieta</span>
+      <select id="dieta"></select>
+    </label>
+  </div>
+  <div class="setmana">
+    <button class="nav" type="button" id="ant" aria-label="Setmana anterior">‹</button>
+    <h2 id="titol" aria-live="polite">Carregant…</h2>
+    <button class="nav" type="button" id="seg" aria-label="Setmana següent">›</button>
+  </div>
+  <nav class="tira" id="tira" aria-label="Dies de la setmana"></nav>
+</header>
+
+<div class="cos">
+  <div class="franja" id="franjaAvis" hidden><div class="avis-dieta" role="status">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 1.3 21.4h21.4L12 2.6Zm0 5.2a1.1 1.1 0 0 1 1.1 1.2l-.3 5.3a.8.8 0 0 1-1.6 0l-.3-5.3A1.1 1.1 0 0 1 12 7.8Zm0 8.9a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
+    <p>Esteu veient el menú <strong id="avisDietaNom"></strong>. Comproveu sempre els al·lèrgens al PDF oficial del mes abans de decidir res.</p>
+  </div></div>
+
+  <main id="heroi" class="heroi" aria-live="polite"></main>
+
+  <section class="resta" id="resta" aria-labelledby="restaTitol">
+    <h3 id="restaTitol"><span class="mobil">La resta de la setmana</span><span class="gran">Tota la setmana</span></h3>
+    <div id="files"></div>
+  </section>
+</div>
+
+<footer>
+  <div class="accions">
+    <button class="boto ple" type="button" id="copiar">Copia l'enllaç</button>
+    <a class="boto" id="pdf" target="_blank" rel="noopener" hidden>PDF oficial amb al·lèrgens</a>
+  </div>
+  <p class="enllac-vist" id="enllacVist" hidden></p>
+
+  <p class="avis">La fruita i alguns plats poden variar segons la disponibilitat. Si el vostre fill o filla té una al·lèrgia o una intolerància, consulteu sempre el PDF oficial, que és l'únic document amb la declaració completa d'al·lèrgens. <span id="actualitzat"></span></p>
+
+  <p class="legal">Pàgina del servei de menjador de <strong>Vedruna Escorial Vic</strong>. Els menús els elabora l'empresa del servei de menjador i es publiquen tal com arriben.<br>
+  Aquesta pàgina no fa servir galetes, no recull cap dada i no carrega res de serveis externs. L'única cosa que es desa al vostre navegador és la dieta que heu triat, perquè no l'hàgiu de tornar a seleccionar: es queda al vostre dispositiu i no s'envia enlloc.
+  <br><a href="https://escorialvic.org/Novaweb/Protocols/AvisLegal.pdf" target="_blank" rel="noopener">Avís legal i política de privacitat</a> (PDF)</p>
+</footer>
+
+<script src="menus.js"></script>
+</body>
+</html>
