@@ -156,9 +156,12 @@
 
   fetch(FITXER_DADES + '?v=' + Date.now())
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(iniciar)
-    .catch(function () {
-      $('titol').textContent = 'No s\'ha pogut carregar';
-      $('dies').innerHTML = '<li class="buit"><strong>No s\'ha pogut carregar el menú</strong>Comproveu la connexió i torneu a obrir la pàgina.</li>';
-    });
+    .then(function (d) {
+      try { iniciar(d); } catch (e) { error('Torneu a carregar la pàgina.'); }
+    }, function () { error('Comproveu la connexió i torneu a obrir la pàgina.'); });
+
+  function error(que) {
+    $('titol').textContent = 'Menú no disponible';
+    $('dies').innerHTML = '<li class="buit"><strong>No s\'ha pogut mostrar el menú</strong>' + que + '</li>';
+  }
 })();
