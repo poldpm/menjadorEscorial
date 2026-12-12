@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Menú del menjador">
   <rect width="64" height="64" rx="14" fill="#810023"/>
-  <circle cx="32" cy="32" r="19" fill="#ffffff"/>
-  <circle cx="32" cy="32" r="13" fill="#810023"/>
-  <circle cx="32" cy="32" r="9.5" fill="#ffffff"/>
+  <g fill="#ffffff">
+    <path d="M15.5 12h3v11h2V12h3v11h2V12h3v13.5c0 3.2-2.2 5.6-5 6.3V50a2.5 2.5 0 0 1-5 0V31.8c-2.8-.7-5-3.1-5-6.3z"/>
+    <path d="M39.5 50V14.2c0-1.4 1.2-2.4 2.5-2C46.3 13.6 48.5 21 47.6 34H44.5v16a2.5 2.5 0 0 1-5 0z"/>
+  </g>
 </svg>
