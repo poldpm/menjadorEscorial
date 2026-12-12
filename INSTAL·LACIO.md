@@ -16,8 +16,10 @@ estils.css          els estils
 menus.js            el codi que pinta els menús
 menus.json          les dades (es regenera sol cada mes)
 icona.svg           la icona de la pestanya
+logo-escola.png     el logo oficial de l'escola (el mateix de VedrunApp)
 portada.png         la imatge que surt en compartir l'enllaç
-tipografies/        les dues tipografies i les seves llicències
+tipografies/        la tipografia i la seva llicència (n'hi ha prou amb
+                    titillium-web-*.woff2 i LLICENCIA-Titillium-Web.txt)
 ```
 
 La carpeta `servidor/` i la carpeta `eines/` **no** s'han de publicar: són per a
@@ -168,13 +170,13 @@ dades (un formulari, comptes, analítica), ha de tornar a passar revisió.
 
 ## 6. Tipografies
 
-- **Atkinson Hyperlegible**, del Braille Institute of America. Està feta
-  expressament perquè les lletres no es confonguin entre elles.
-- **Bricolage Grotesque**, de Mathieu Triay, per als titulars.
+- **Titillium Web**, la que recomana el manual de marca Vedruna i la mateixa
+  del logo. És l'única que fa servir la pàgina (pesos 400, 600 i 700).
 
-Totes dues tenen llicència SIL Open Font License 1.1, que permet fer-les servir
-i redistribuir-les. Les llicències van dins de `tipografies/` i hi han de
-continuar.
+Té llicència SIL Open Font License 1.1, que permet fer-la servir i
+redistribuir-la. La llicència va dins de `tipografies/` i hi ha de continuar.
+Atkinson Hyperlegible i Bricolage Grotesque només les fan servir les maquetes
+antigues de `maquetes/`.
 
 ---
 
