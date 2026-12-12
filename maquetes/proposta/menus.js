@@ -82,25 +82,16 @@
   }
 
   // ---------- les dietes ----------
-  function opcio(k, text) {
-    return '<label class="opcio"><input type="radio" name="dieta" value="' + k + '"' + (k === dieta ? ' checked' : '') + '>' +
-      '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' + text + '</span></label>';
-  }
   function pintarDietes() {
     var claus = Object.keys(dades.dietes).sort(function (a, b) {
       return (dades.dietes[a].ordre || 0) - (dades.dietes[b].ordre || 0) || dades.dietes[a].nom.localeCompare(dades.dietes[b].nom, 'ca');
     });
     if (!dades.dietes[dieta]) dieta = claus[0];
     $('dietes').hidden = claus.length < 2;
-    var menu = '', sense = '';
-    claus.forEach(function (k) {
-      var nom = dades.dietes[k].nom;
-      if (esDietaDAllergia(k) && /^Sense /.test(nom)) sense += opcio(k, '<span class="ocult">Sense </span>' + esc(nom.replace(/^Sense /, '')));
-      else menu += opcio(k, esc(nom));
-    });
-    $('grupMenu').innerHTML = menu;
-    $('grupSense').innerHTML = sense;
-    $('grupSense').parentNode.hidden = !sense;
+    var opc = function (k) { return '<option value="' + k + '"' + (k === dieta ? ' selected' : '') + '>' + esc(dades.dietes[k].nom) + '</option>'; };
+    var menu = claus.filter(function (k) { return !esDietaDAllergia(k); }).map(opc).join('');
+    var sense = claus.filter(esDietaDAllergia).map(opc).join('');
+    $('dieta').innerHTML = sense ? '<optgroup label="Menú">' + menu + '</optgroup><optgroup label="Al·lèrgies i intoleràncies">' + sense + '</optgroup>' : menu;
   }
 
   function pintar() {
@@ -148,8 +139,7 @@
   function enllacNet() { return location.origin + location.pathname; }
   function avisCopiat(t) { var b = $('copiar'); b.textContent = t; setTimeout(function () { b.textContent = "Copia l'enllaç"; }, 2600); }
 
-  $('dietes').addEventListener('change', function (e) {
-    if (!e.target.value) return;
+  $('dieta').addEventListener('change', function (e) {
     interaccio = true; dieta = e.target.value; pintar();
   });
   $('ant').addEventListener('click', function () { interaccio = true; dilluns = sumaDies(dilluns, -7); pintar(); });

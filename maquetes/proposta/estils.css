@@ -50,22 +50,14 @@ h1{font:700 1.75rem/1.1 var(--lletra);letter-spacing:-.01em}
 .nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .nav:disabled{background:rgba(255,255,255,.14);color:rgba(255,255,255,.45);cursor:default}
 
-/* ---------- 2. la dieta: totes a la vista ---------- */
+/* ---------- 2. la dieta: un desplegable ---------- */
 .dietes{margin-top:22px}
-.dietes legend{font:700 .8125rem/1 var(--lletra);letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin-bottom:10px}
-.fila{display:flex;flex-direction:column;gap:8px}
-.grup{display:flex;flex-wrap:wrap;gap:8px}
-.grup-sense{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.grup-sense .grup{display:contents}
-.grup-nom{font:600 1rem/1 var(--lletra);color:var(--gris);padding:0 2px 0 4px}
-.opcio{position:relative;display:block;cursor:pointer}
-.opcio input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.opcio > span{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1.5px solid var(--linia);border-radius:22px;background:#fff;font:600 1rem/1.1 var(--lletra);color:var(--tinta);transition:background-color .15s,border-color .15s,color .15s}
-.opcio svg{width:18px;height:18px;margin-left:-4px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;display:none}
-.opcio:hover > span{border-color:var(--granat)}
-.opcio input:checked + span{background:var(--granat);border-color:var(--granat);color:#fff}
-.opcio input:checked + span svg{display:block}
-.opcio input:focus-visible + span{outline:3px solid var(--granat);outline-offset:2px}
+.dietes-nom{display:block;font:700 .8125rem/1 var(--lletra);letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin-bottom:8px}
+.tria{position:relative;max-width:420px}
+.tria select{appearance:none;-webkit-appearance:none;display:block;width:100%;min-height:52px;margin:0;padding:0 48px 0 16px;border:1.5px solid var(--linia);border-radius:12px;background:#fff;font:600 1.0625rem/1.2 var(--lletra);color:var(--tinta);cursor:pointer;transition:border-color .15s}
+.tria select:hover{border-color:var(--granat)}
+.tria select:focus-visible{outline:3px solid var(--granat);outline-offset:2px;border-color:var(--granat)}
+.tria svg{position:absolute;right:14px;top:50%;width:22px;height:22px;margin-top:-11px;pointer-events:none;fill:none;stroke:var(--granat);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 
 .avis-dieta{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;background:var(--rosa);border-radius:12px;font-size:.9375rem;line-height:1.4;color:var(--tinta)}
 .avis-dieta svg{flex:none;width:20px;height:20px;fill:var(--granat);margin-top:1px}
@@ -151,7 +143,9 @@ h1{font:700 1.75rem/1.1 var(--lletra);letter-spacing:-.01em}
   .banda-dins{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding-top:30px;padding-bottom:28px}
   h1{font-size:2.75rem}
   .setmana-tria{margin:0;padding:0;border:0;min-width:440px}
-  .fila{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 20px}
+  .dietes{display:flex;align-items:center;gap:14px}
+  .dietes-nom{margin:0}
+  .tria{width:360px}
   .dies{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
   .dia,.dia.tancat{display:block;padding:18px 18px 20px}
   .dia-cap{flex-direction:row;align-items:baseline;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--linia)}

@@ -33,17 +33,14 @@
 
 <main class="amplada">
 
-  <!-- 2. Quina dieta: totes a la vista, un sol toc -->
-  <fieldset class="dietes" id="dietes" hidden>
-    <legend>Dieta</legend>
-    <div class="fila">
-      <div class="grup" id="grupMenu"></div>
-      <div class="grup-sense">
-        <span class="grup-nom" aria-hidden="true">Sense</span>
-        <div class="grup" id="grupSense"></div>
-      </div>
+  <!-- 2. Quina dieta: un desplegable del sistema, que al mòbil obre la llista nativa -->
+  <div class="dietes" id="dietes" hidden>
+    <label class="dietes-nom" for="dieta">Dieta</label>
+    <div class="tria">
+      <select id="dieta"></select>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>
     </div>
-  </fieldset>
+  </div>
 
   <div class="avis-dieta" id="avisDieta" role="status" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 1.3 21.4h21.4L12 2.6Zm0 5.2a1.1 1.1 0 0 1 1.1 1.2l-.3 5.3a.8.8 0 0 1-1.6 0l-.3-5.3A1.1 1.1 0 0 1 12 7.8Zm0 8.9a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
