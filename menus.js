@@ -26,29 +26,6 @@
     return del(a.getDate()) + ' ' + deMes(a.getMonth()) + ' ' + al(b.getDate()) + ' ' + deMes(b.getMonth());
   }
 
-  // Idea per sopar, seguint el recomanador del mateix menú
-  function tipusPrimer(s) {
-    s = s.toLowerCase();
-    if (/llenti|cigron|mongetes seques|fesol|faves/.test(s)) return 'llegum';
-    if (/arròs|macarron|espagueti|espiral|fideu|pasta|cuscús|canelon|lasany|quinoa/.test(s)) return 'pasta';
-    if (/verdur|bròquil|coliflor|mongetes tendres|crema|carbass|sopa|amanida|espinac|pèsol|patata/.test(s)) return 'verdura';
-    return null;
-  }
-  function tipusSegon(s) {
-    s = s.toLowerCase();
-    if (/llenti|cigron|mongetes|soja|fesol|tofu|hummus/.test(s)) return 'llegum';
-    if (/truita|\bous?\b/.test(s)) return 'ou';
-    if (/abadejo|lluç|salmó|bacallà|peix|tonyina|llenguado|\brap\b|sardin|seitó|calamar|marisc|palaia|gall de sant pere/.test(s)) return 'peix';
-    if (/pollastre|porc|llom|vedella|hamburguesa|carn|pernilet|magre|gall dindi|conill|xai|mandonguill|salsitx|botifarr|pit de/.test(s)) return 'carn';
-    return null;
-  }
-  function sopar(p) {
-    var a = { verdura: 'pasta, arròs o patata', pasta: 'verdura', llegum: 'verdura' }[tipusPrimer(p.primer || '')];
-    var b = { ou: 'peix o carn', carn: 'peix o ou', peix: 'ou o carn', llegum: 'ou o peix' }[tipusSegon(p.segon || '')];
-    if (!a && !b) return '';
-    return 'Per sopar: ' + [a, b].filter(Boolean).join(' i ');
-  }
-
   /** Una dieta d'al·lèrgia o intolerància, que demana l'avís. */
   function esDietaDAllergia(clau) {
     return /^sense-/.test(clau) || /sense/i.test((dades.dietes[clau] || {}).nom || '');
@@ -97,9 +74,8 @@
       if (p.segon) plats += '<div class="plat"><dt>Segon</dt><dd>' + esc(p.segon) + '</dd></div>';
       if (p.guarnicio) plats += '<div class="plat petit"><dt>Acompanyament</dt><dd>' + esc(p.guarnicio) + '</dd></div>';
       if (p.postres) plats += '<div class="plat petit"><dt>Postres</dt><dd>' + esc(p.postres.replace(/^Pa .+? i /, '')) + '</dd></div>';
-      var s = sopar(p);
       html += '<article class="dia' + (esAvui ? ' avui' : '') + '" id="d-' + k + '">' + cap + '<dl class="plats">' + plats + '</dl>' +
-              '<div class="peu">' + (s ? '<span class="sopar">' + esc(s) + '</span>' : '') + (p.kcal ? '<span>' + p.kcal + ' kcal</span>' : '') + '</div></article>';
+              (p.kcal ? '<div class="peu"><span>' + p.kcal + ' kcal</span></div>' : '') + '</article>';
     }
     if (!algun) html = '<div class="buit"><strong>Encara no hi ha el menú d\'aquesta setmana</strong>Es publica a principis de cada mes. Torna-hi d\'aquí a uns dies.</div>';
     $('dies').innerHTML = html;
