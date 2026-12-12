@@ -1,0 +1,134 @@
+/* Menú del menjador · Vedruna Escorial Vic
+   Tipografies servides des d'aquest mateix domini: la pàgina no demana res
+   a cap servidor de fora, així cap família no deixa rastre enlloc. */
+
+@font-face{
+  font-family:"Atkinson Hyperlegible";
+  font-style:normal; font-weight:400; font-display:swap;
+  src:url("tipografies/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Atkinson Hyperlegible";
+  font-style:normal; font-weight:700; font-display:swap;
+  src:url("tipografies/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Bricolage Grotesque";
+  font-style:normal; font-weight:500; font-display:swap;
+  src:url("tipografies/bricolage-grotesque-latin-500-normal.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Bricolage Grotesque";
+  font-style:normal; font-weight:700; font-display:swap;
+  src:url("tipografies/bricolage-grotesque-latin-700-normal.woff2") format("woff2");
+}
+
+:root{
+  /* Colors corporatius de l'escola */
+  --granat:#810023;
+  --granat-fosc:#6B1728;
+  --rosa:#FDF2F4;
+  --tinta:#222;
+  --gris:#6B6568;
+  --linia:#E4E0E1;
+  --paper:#fff;
+  --fons:#FAF9F9;
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --text:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fons);color:var(--tinta);font:17px/1.45 var(--text)}
+a{color:var(--granat)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--granat);outline-offset:2px;border-radius:6px}
+
+
+/* ---------- capçalera ---------- */
+header{background:var(--granat-fosc);color:#fff;padding:18px 0 22px}
+.cap{max-width:1100px;margin:0 auto;padding:0 18px}
+.escola{margin:0;font-size:.9rem;opacity:.85}
+h1{margin:2px 0 14px;font:700 1.55rem/1.1 var(--display);letter-spacing:-.01em}
+.setmana{display:flex;align-items:center;gap:10px}
+.setmana h2{flex:1;margin:0;font:500 1.15rem/1.2 var(--display);text-align:center}
+.nav{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-size:1.3rem;cursor:pointer;display:grid;place-items:center}
+.nav:disabled{opacity:.25;cursor:default}
+
+/* ---------- tria de dieta ---------- */
+.dietes{max-width:1100px;margin:0 auto;padding:14px 18px 4px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.dietes::-webkit-scrollbar{display:none}
+@media (hover:hover) and (pointer:fine){ .dietes{flex-wrap:wrap;overflow:visible} }
+.dietes button{flex:none;border:1.5px solid var(--linia);background:var(--paper);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.95rem;white-space:nowrap}
+.dietes button[aria-pressed="true"]{background:var(--granat);border-color:var(--granat);color:#fff}
+
+/* ---------- avís de dieta especial ----------
+   Surt quan es tria una dieta d'al·lèrgia o intolerància. És el punt de més
+   risc de la pàgina: una família s'hi refia, i per això no va amagat al peu. */
+.franja{max-width:1100px;margin:0 auto;padding:12px 18px 0}
+.avis-dieta{
+  padding:12px 14px;
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--rosa);border-left:4px solid var(--granat);border-radius:0 8px 8px 0;
+}
+.avis-dieta svg{flex:none;width:22px;height:22px;margin-top:1px;fill:var(--granat)}
+.avis-dieta p{margin:0;font-size:.95rem;line-height:1.4;color:var(--tinta)}
+.avis-dieta strong{color:var(--granat)}
+
+
+/* ---------- graella de dies ---------- */
+main{max-width:1100px;margin:0 auto;padding:8px 0 24px}
+.dia{display:grid;grid-template-columns:74px 1fr;gap:4px 14px;padding:18px;border-bottom:1px solid var(--linia);background:var(--paper)}
+.num{font:700 3rem/0.9 var(--display);color:var(--granat);letter-spacing:-.03em}
+.nomdia{display:block;font:500 .95rem/1.2 var(--text);color:var(--gris);letter-spacing:0;margin-top:6px}
+.plats{margin:0;display:grid;gap:8px}
+.plat{display:grid;gap:0}
+.plat dt{font-size:.8rem;color:var(--gris)}
+.plat dd{margin:0;font-weight:700;font-size:1.05rem}
+.plat.petit dd{font-weight:400;font-size:.98rem}
+.peu{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:var(--gris);margin-top:6px}
+.sopar{color:var(--tinta)}
+.festiu{grid-column:2;align-self:center;color:var(--gris);font-style:italic;margin:0}
+.nota{grid-column:2;align-self:center;margin:0;font:700 1.05rem/1.3 var(--text);color:var(--granat)}
+
+/* Avui: l'únic element que crida */
+.dia.avui{background:var(--granat);color:#fff;border-bottom-color:transparent}
+.dia.avui .num{color:#fff}
+.dia.avui .nomdia,.dia.avui .plat dt,.dia.avui .peu,.dia.avui .sopar,.dia.avui .festiu{color:rgba(255,255,255,.85)}
+.dia.avui .nota{color:#fff}
+.xip{display:inline-block;background:#fff;color:var(--granat-fosc);font:700 .72rem/1 var(--text);padding:4px 7px;border-radius:4px;margin-top:8px}
+
+.buit{padding:40px 18px;text-align:center;color:var(--gris)}
+.buit strong{display:block;color:var(--tinta);font:500 1.2rem var(--display);margin-bottom:6px}
+
+/* ---------- peu ---------- */
+footer{max-width:1100px;margin:0 auto;padding:6px 18px 40px;font-size:.9rem;color:var(--gris);display:grid;gap:16px}
+.accions{display:flex;flex-wrap:wrap;gap:10px}
+.boto{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--granat);color:var(--granat);background:transparent;border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:700;cursor:pointer;font-size:.95rem;min-height:44px}
+.boto.ple{background:var(--granat);color:#fff}
+.enllac-vist{margin:0;padding:10px 12px;background:var(--rosa);border-radius:8px;
+  font-size:.92rem;color:var(--tinta);word-break:break-all;user-select:all}
+.avis{margin:0;font-size:.85rem;line-height:1.45}
+.legal{margin:0;padding-top:14px;border-top:1px solid var(--linia);font-size:.82rem;line-height:1.5}
+.legal a{color:var(--gris)}
+
+@media (min-width:880px){
+  header{padding:28px 0 30px}
+  .cap{padding:0 24px}
+  h1{font-size:2rem}
+  .setmana{max-width:520px}
+  .setmana h2{text-align:left;font-size:1.35rem}
+  .dietes{padding:18px 24px 8px;flex-wrap:wrap;overflow:visible}
+  .franja{padding:14px 24px 0}
+  main{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:12px 24px 28px}
+  .dia{grid-template-columns:1fr;border:1px solid var(--linia);border-radius:10px;align-content:start;padding:18px 16px}
+  .dia.avui{border-color:var(--granat)}
+  .peu,.festiu,.nota{grid-column:1}
+  .buit{grid-column:1/-1}
+  footer{padding:0 24px 48px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .dia.avui{animation:marca .5s ease-out}
+  @keyframes marca{from{box-shadow:inset 6px 0 0 #fff}to{box-shadow:inset 0 0 0 #fff}}
+}

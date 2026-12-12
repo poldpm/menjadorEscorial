@@ -32,6 +32,11 @@ var CONFIG = {
     '2026-10-30': 'Dinar especial de la castanyada'
   },
 
+  // Còpia al servidor de l'escola. Mentre l'adreça sigui buida, això no fa res.
+  // Quan la web passi al domini de l'escola, posa-hi l'adreça del rebre-menus.php
+  // i desa la clau a Propietats de l'script amb el nom CLAU_SERVIDOR_ESCOLA.
+  SERVIDOR_ESCOLA: '',
+
   GITHUB_USUARI: 'poldpm',
   GITHUB_REPO: 'menjadorEscorial',
   GITHUB_BRANCA: 'main',
@@ -105,7 +110,9 @@ function actualitzar(forcar, deZero) {
 
   dades.actualitzat = new Date().toISOString();
   escriureAGitHub(dades);
+  var falladaEscola = enviarAlServidorEscola(dades);
   props.setProperty('PROCESSATS', JSON.stringify(vistos));
+  if (falladaEscola) errors.push('Servidor de l\'escola: ' + falladaEscola);
   Logger.log('Publicat a GitHub.' + (falten ? ' Falten PDF: continuo d\'aquí a 1 minut.' : ''));
 
   if (falten) ScriptApp.newTrigger('continuar').timeBased().after(60 * 1000).create();
@@ -315,6 +322,40 @@ function varianteDelNom(nom) {
 function clauDeText(s) {
   return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'altre';
+}
+
+// ===================== SERVIDOR DE L'ESCOLA =====================
+
+/**
+ * Deixa una còpia del menus.json al servidor de l'escola, perquè la web del seu
+ * domini no hagi de llegir res de fora. GitHub continua sent l'original: si
+ * això falla, els menús ja són publicats igualment i només se n'avisa.
+ * Torna '' si tot ha anat bé, o el problema.
+ */
+function enviarAlServidorEscola(dades) {
+  var url = (CONFIG.SERVIDOR_ESCOLA || '').trim();
+  if (!url) return '';  // encara no s'ha configurat: no fa res
+
+  var clau = PropertiesService.getScriptProperties().getProperty('CLAU_SERVIDOR_ESCOLA');
+  if (!clau) return 'hi ha adreça però falta la clau (propietat CLAU_SERVIDOR_ESCOLA).';
+  if (url.slice(0, 8) !== 'https://') return 'l\'adreça ha de ser https, si no la clau viatjaria a la vista.';
+
+  try {
+    var r = UrlFetchApp.fetch(url, {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { 'X-Clau': clau },
+      payload: JSON.stringify(dades),
+      muteHttpExceptions: true
+    });
+    if (r.getResponseCode() !== 200) {
+      return 'ha respost ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 200);
+    }
+    Logger.log('Còpia enviada al servidor de l\'escola. ' + r.getContentText().trim());
+    return '';
+  } catch (e) {
+    return 'no hi he pogut arribar (' + e.message + ').';
+  }
 }
 
 // ===================== GITHUB =====================
