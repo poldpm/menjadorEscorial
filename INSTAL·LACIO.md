@@ -14,8 +14,15 @@
 >   (el PHP) ja no cal.
 > - Aquest repositori es queda públic (excepció a la norma S12 acceptada per en
 >   Pol): no té dades ni claus, i el seu GitHub Pages porta l'enllaç antic.
-> - Quan la nova adreça funcioni, l'`index.html` d'aquí passa a redirigir-hi
->   (vegeu «L'enllaç que ja circula»).
+> - **Publicada el 12/12/2026** (`poldpm/web-escola#105`). Des d'aleshores:
+>   - La pàgina és a **`web/`**, idèntica a `apps/menu-menjador/` de `web-escola`.
+>     Per canviar-la: es toca `web/`, es prova, i es lliura a l'equip d'IA
+>     (`apps-rebudes`) perquè la porti a `web-escola`. Si canvia `estils.css` o
+>     `menus.js`, cal pujar el número `?v=` de `web/index.html`.
+>   - L'`index.html` d'aquí només redirigeix a la nova adreça (conserva la
+>     dieta i la setmana de l'enllaç, amb `redirigeix.js`). `_config.yml` fa
+>     que GitHub Pages no publiqui `web/`.
+>   - `menus.json` es queda aquí: és l'original que llegeix la tasca de cada hora.
 
 Pàgina del servei de menjador de Vedruna Escorial Vic. És HTML, CSS i JavaScript
 normals: no necessita cap servidor d'aplicacions, ni base de dades, ni cap

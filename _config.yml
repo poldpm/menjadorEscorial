@@ -1,0 +1,4 @@
+# GitHub Pages: no publica la còpia de la pàgina (web/). La pàgina de debò
+# és a escorialvic.org/menu-menjador/; aquí només hi ha la redirecció.
+exclude:
+  - web

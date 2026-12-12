@@ -21,3 +21,15 @@ Abans de tocar res relacionat amb els menús, llegeix `ACTUALITZAR.md`.
 Mai editis `menus.json` a mà: fes-ho amb `eines/publica.js`, que comprova la
 lectura abans de publicar. Si rebutja un PDF, no el forcis: vol dir que s'ha
 llegit malament i ho llegeixen famílies amb al·lèrgies.
+
+## On és la pàgina (des del 12/12/2026)
+
+- La web de les famílies és a **https://www.escorialvic.org/menu-menjador/**.
+  El codi és a `web/`, idèntic a `apps/menu-menjador/` de `poldpm/web-escola`.
+- Aquí no es publica res de la pàgina: un canvi a `web/` es prova i es lliura a
+  l'equip d'IA (`poldpm/apps-rebudes`, «Lliurament directe» del seu CLAUDE.md).
+  En Pol l'aprova a Publicacions.
+- L'`index.html` de l'arrel només redirigeix a la nova adreça.
+- `menus.json` es continua actualitzant aquí (Apps Script i `eines/publica.js`).
+  Una tasca de `web-escola` el porta sola al web de l'escola cada hora.
+  Més detalls a `INSTAL·LACIO.md`.
