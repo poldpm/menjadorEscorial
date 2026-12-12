@@ -1,33 +1,38 @@
 /* Proposta · Menú del menjador · Vedruna Escorial Vic
-   Llegeix menus.json. Dalt, el pròxim dinar; a sota, la setmana sencera. */
+   Llegeix menus.json i pinta una setmana: la que toca ara o, des del
+   divendres a la tarda, la que ve (la que s'anuncia a Instagram). */
 (function () {
   'use strict';
   var FITXER_DADES = '../../menus.json';
+  var HORA_CANVI_DIVENDRES = 15; // a partir d'aquesta hora, divendres ja ensenya la setmana que ve
 
   var MESOS = ['gener', 'febrer', 'març', 'abril', 'maig', 'juny', 'juliol', 'agost', 'setembre', 'octubre', 'novembre', 'desembre'];
-  var DIES = ['dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres'];
-  var CURT = ['dl', 'dt', 'dc', 'dj', 'dv'];
+  var DIES = ['Dilluns', 'Dimarts', 'Dimecres', 'Dijous', 'Divendres'];
   var $ = function (id) { return document.getElementById(id); };
-  var dades, dieta, dilluns, setmanes = [], interaccio = false;
+  var dades, dieta, dilluns, dillunsPerDefecte, setmanes = [], interaccio = false;
 
   function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function sumaDies(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
   function dillunsDe(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return sumaDies(x, -((x.getDay() + 6) % 7)); }
   function deMes(m) { return /^[aeiou]/.test(MESOS[m]) ? "d'" + MESOS[m] : 'de ' + MESOS[m]; }
-  function del(n) { return (n === 1 || n === 11) ? "De l'" + n : 'Del ' + n; }
-  function al(n) { return (n === 1 || n === 11) ? "a l'" + n : 'al ' + n; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function maj(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function postres(p) { return maj((p.postres || '').replace(/^Pa .+? i /, '')); }
 
   function titolSetmana(a) {
     var b = sumaDies(a, 4);
-    if (a.getMonth() === b.getMonth()) return del(a.getDate()) + ' ' + al(b.getDate()) + ' ' + deMes(b.getMonth());
-    return del(a.getDate()) + ' ' + deMes(a.getMonth()) + ' ' + al(b.getDate()) + ' ' + deMes(b.getMonth());
+    if (a.getMonth() === b.getMonth()) return a.getDate() + '–' + b.getDate() + ' ' + deMes(b.getMonth());
+    return a.getDate() + ' ' + deMes(a.getMonth()) + ' – ' + b.getDate() + ' ' + deMes(b.getMonth());
   }
-  function esDietaDAllergia(clau) { return /^sense-/.test(clau) || /sense/i.test((dades.dietes[clau] || {}).nom || ''); }
+  function quinaSetmana() {
+    var ara = dillunsDe(new Date()), dif = Math.round((dilluns - ara) / 864e5 / 7);
+    if (dif === 0) return 'Aquesta setmana';
+    if (dif === 1) return 'La setmana que ve';
+    if (dif === -1) return 'La setmana passada';
+    return 'Setmana del';
+  }
+  function esDietaDAllergia(clau) { return /^sense-/.test(clau); }
 
-  /** Què hi ha un dia per a la dieta triada: 'menu', 'nota', 'festiu' o 'cap'. */
   function menuDe(k) { return (dades.dies[k] || {})[dieta]; }
   function estat(p) {
     if (!p) return 'cap';
@@ -36,62 +41,35 @@
     return 'menu';
   }
 
-  // ---------- el pròxim dinar ----------
-  function pintarProper() {
-    var avui = new Date(), kAvui = iso(avui), feiner = avui.getDay() >= 1 && avui.getDay() <= 5;
-    var eAvui = estat(menuDe(kAvui)), trobat = null;
-    for (var i = 0; i < 45 && !trobat; i++) {
-      var d = sumaDies(avui, i), k = iso(d), e = estat(menuDe(k));
-      if (d.getDay() >= 1 && d.getDay() <= 5 && (e === 'menu' || e === 'nota')) trobat = d;
-    }
-    var h = '', quan;
-    if (!trobat) {
-      $('properQuan').innerHTML = feiner && eAvui === 'festiu' ? '<b>Avui</b> no hi ha servei de menjador' : 'Pròxim dinar';
-      $('properCos').innerHTML = '<p class="missatge">El menú següent encara no s\'ha publicat</p><p>L\'empresa del menjador el publica a final de cada mes, per al mes que ve.</p>';
-      return;
-    }
-    var k = iso(trobat), p = menuDe(k), nom = DIES[(trobat.getDay() + 6) % 7] + ' ' + trobat.getDate() + ' ' + deMes(trobat.getMonth());
-    if (k === kAvui) quan = '<b>Avui</b> · ' + nom;
-    else if (k === iso(sumaDies(avui, 1))) quan = '<b>Demà</b> · ' + nom;
-    else quan = '<b>Pròxim dinar</b> · ' + nom;
-    $('properQuan').innerHTML = quan;
-    if (feiner && eAvui === 'festiu') h += '<p class="nota-avui">Avui no hi ha servei de menjador.</p>';
-
-    if (estat(p) === 'nota') {
-      h += '<p class="missatge">' + esc(p.nota) + '</p><p>Hi ha menjador. Els plats no surten al menú del mes.</p>';
-    } else {
-      var llarg = function (s) { return s && s.length > 38 ? ' llarg' : ''; };
-      h += '<dl class="plats">';
-      if (p.nota) h += '<div class="plat"><dt>Avui</dt><dd>' + esc(p.nota) + '</dd></div>';
-      if (p.primer) h += '<div class="plat' + llarg(p.primer) + '"><dt>Primer</dt><dd>' + esc(p.primer) + '</dd></div>';
-      if (p.segon) h += '<div class="plat' + llarg(p.segon) + '"><dt>Segon</dt><dd>' + esc(p.segon) + '</dd></div>';
-      if (p.guarnicio) h += '<div class="plat petit"><dt>Amb</dt><dd>' + esc(p.guarnicio) + '</dd></div>';
-      if (p.postres) h += '<div class="plat petit"><dt>Postres</dt><dd>' + esc(postres(p)) + '</dd></div>';
-      h += '</dl>';
-      if (p.kcal) h += '<p class="kcal">' + p.kcal + ' kcal</p>';
-    }
-    $('properCos').innerHTML = h;
-  }
-
   // ---------- la setmana ----------
   function pintarSetmana() {
     var kAvui = iso(new Date()), h = '', algun = false;
+    $('quina').textContent = quinaSetmana();
     $('titol').textContent = titolSetmana(dilluns);
+
     for (var i = 0; i < 5; i++) {
-      var d = sumaDies(dilluns, i), k = iso(d), p = menuDe(k), e = estat(p), cos;
-      var cls = 'dia' + (k === kAvui ? ' avui' : '') + (k < kAvui ? ' passat' : '') + (e === 'festiu' || e === 'cap' ? ' festa' : '');
+      var d = sumaDies(dilluns, i), k = iso(d), p = menuDe(k), e = estat(p);
+      var cls = 'dia' + (k === kAvui ? ' avui' : '') + (k < kAvui ? ' passat' : '') + (e === 'festiu' || e === 'cap' ? ' tancat' : '');
       if (e !== 'cap') algun = true;
-      if (e === 'cap') cos = '<p class="sense">Menú encara no disponible</p>';
-      else if (e === 'festiu') cos = '<p class="sense">No hi ha servei de menjador</p>';
-      else if (e === 'nota') cos = '<p class="es">' + esc(p.nota) + '</p>';
+      var cap = '<h2 class="dia-cap"><span class="dia-nom">' + DIES[i] + '</span> <span class="dia-num">' + d.getDate() + '</span>' +
+        (k === kAvui ? '<span class="marca-avui">Avui</span>' : '') + '</h2>';
+      var cos;
+      if (e === 'cap') cos = '<p class="sense">Menú encara no publicat</p>';
+      else if (e === 'festiu') cos = '<p class="sense">No hi ha menjador</p>';
+      else if (e === 'nota') cos = '<p class="nota">' + esc(p.nota) + '</p>';
       else {
-        var extra = [p.guarnicio, postres(p)].filter(Boolean).join(' · ');
-        cos = '<p class="p1">' + esc(p.primer) + '</p><p class="p2">' + esc(p.segon) + '</p>' + (extra ? '<p class="pst">' + esc(extra) + '</p>' : '<p class="pst"></p>');
+        cos = '<dl class="plats">';
+        if (p.nota) cos += '<div class="nota-dia"><dt class="ocult">Avís</dt><dd>' + esc(p.nota) + '</dd></div>';
+        if (p.primer) cos += '<div><dt>1r</dt><dd>' + esc(p.primer) + '</dd></div>';
+        if (p.segon) cos += '<div><dt>2n</dt><dd>' + esc(p.segon) + '</dd></div>';
+        var extra = [p.guarnicio, postres(p)].filter(Boolean);
+        if (extra.length) cos += '<div class="petit"><dt><span class="ocult">Acompanyament i postres</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></dt><dd>' + esc(extra.join(' · ')) + '</dd></div>';
+        cos += '</dl>';
+        if (p.kcal) cos += '<p class="kcal">' + p.kcal + ' kcal</p>';
       }
-      h += '<li class="' + cls + '"><p class="qui"><small>' + CURT[i] + '</small><b>' + d.getDate() + '</b>' +
-           (k === kAvui ? '<i>avui</i>' : '') + '<span class="ocult"> ' + DIES[i] + '</span></p><div class="cos">' + cos + '</div></li>';
+      h += '<li class="' + cls + '"' + (k === kAvui ? ' aria-current="date"' : '') + '>' + cap + cos + '</li>';
     }
-    if (!algun) h = '<li class="buit"><strong>Encara no hi ha el menú d\'aquesta setmana</strong>Es publica a final de cada mes, per al mes que ve.</li>';
+    if (!algun) h = '<li class="buit"><strong>El menú d\'aquesta setmana encara no s\'ha publicat</strong>L\'empresa del menjador el publica a final de cada mes, per al mes que ve.</li>';
     $('dies').innerHTML = h;
 
     var i0 = setmanes.indexOf(iso(dilluns));
@@ -103,31 +81,48 @@
     if (url) $('pdf').href = url;
   }
 
+  // ---------- les dietes ----------
+  function opcio(k, text) {
+    return '<label class="opcio"><input type="radio" name="dieta" value="' + k + '"' + (k === dieta ? ' checked' : '') + '>' +
+      '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' + text + '</span></label>';
+  }
   function pintarDietes() {
     var claus = Object.keys(dades.dietes).sort(function (a, b) {
       return (dades.dietes[a].ordre || 0) - (dades.dietes[b].ordre || 0) || dades.dietes[a].nom.localeCompare(dades.dietes[b].nom, 'ca');
     });
     if (!dades.dietes[dieta]) dieta = claus[0];
-    $('caixaDieta').hidden = claus.length < 2;
-    $('dietes').innerHTML = claus.map(function (k) {
-      return '<label class="opcio"><input type="radio" name="dieta" value="' + k + '"' + (k === dieta ? ' checked' : '') + '><span>' + esc(dades.dietes[k].nom) + '</span></label>';
-    }).join('');
+    $('dietes').hidden = claus.length < 2;
+    var menu = '', sense = '';
+    claus.forEach(function (k) {
+      var nom = dades.dietes[k].nom;
+      if (esDietaDAllergia(k) && /^Sense /.test(nom)) sense += opcio(k, '<span class="ocult">Sense </span>' + esc(nom.replace(/^Sense /, '')));
+      else menu += opcio(k, esc(nom));
+    });
+    $('grupMenu').innerHTML = menu;
+    $('grupSense').innerHTML = sense;
+    $('grupSense').parentNode.hidden = !sense;
   }
 
   function pintar() {
-    $('dietaNom').textContent = dades.dietes[dieta].nom;
     var cal = esDietaDAllergia(dieta);
     $('avisDieta').hidden = !cal;
     if (cal) $('avisDietaNom').textContent = dades.dietes[dieta].nom.toLowerCase();
-    pintarProper();
     pintarSetmana();
     if (interaccio) {
       var u = new URL(location.href);
       u.searchParams.set('menu', dieta);
-      u.searchParams.set('setmana', iso(dilluns));
+      if (iso(dilluns) !== iso(dillunsPerDefecte)) u.searchParams.set('setmana', iso(dilluns));
+      else u.searchParams.delete('setmana');
       history.replaceState(null, '', u);
     }
     try { localStorage.setItem('menu-dieta', dieta); } catch (e) {}
+  }
+
+  function setmanaPerDefecte() {
+    var ara = new Date(), dl = dillunsDe(ara), dia = ara.getDay();
+    // Divendres a la tarda i el cap de setmana: la setmana que ve, la que es penja a Instagram.
+    if (dia === 6 || dia === 0 || (dia === 5 && ara.getHours() >= HORA_CANVI_DIVENDRES)) dl = sumaDies(dl, 7);
+    return dl;
   }
 
   function iniciar(d) {
@@ -139,13 +134,11 @@
     try { guardada = localStorage.getItem('menu-dieta'); } catch (e) {}
     dieta = par || guardada || 'general';
 
-    var ara = new Date();
-    dilluns = dillunsDe(ara);
-    if (ara.getDay() === 6 || ara.getDay() === 0) dilluns = sumaDies(dilluns, 7);
+    dilluns = dillunsPerDefecte = setmanaPerDefecte();
     var ps = new URLSearchParams(location.search).get('setmana');
     if (ps && /^\d{4}-\d{2}-\d{2}$/.test(ps)) {
       var q = ps.split('-'), dp = dillunsDe(new Date(+q[0], q[1] - 1, +q[2]));
-      if (dp >= dilluns) dilluns = dp;
+      if (dp >= dillunsDe(new Date())) dilluns = dp; // un enllaç antic no porta a una setmana passada
     }
     if (d.actualitzat) $('actualitzat').textContent = 'Actualitzat el ' + new Date(d.actualitzat).toLocaleDateString('ca', { day: 'numeric', month: 'long' }) + '.';
     pintarDietes();
@@ -158,7 +151,6 @@
   $('dietes').addEventListener('change', function (e) {
     if (!e.target.value) return;
     interaccio = true; dieta = e.target.value; pintar();
-    $('caixaDieta').open = false;
   });
   $('ant').addEventListener('click', function () { interaccio = true; dilluns = sumaDies(dilluns, -7); pintar(); });
   $('seg').addEventListener('click', function () { interaccio = true; dilluns = sumaDies(dilluns, 7); pintar(); });
@@ -176,7 +168,7 @@
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(iniciar)
     .catch(function () {
-      $('properQuan').textContent = 'Menú del menjador';
-      $('properCos').innerHTML = '<p class="missatge">No s\'ha pogut carregar el menú</p><p>Comproveu la connexió i torneu a obrir la pàgina.</p>';
+      $('titol').textContent = 'No s\'ha pogut carregar';
+      $('dies').innerHTML = '<li class="buit"><strong>No s\'ha pogut carregar el menú</strong>Comproveu la connexió i torneu a obrir la pàgina.</li>';
     });
 })();

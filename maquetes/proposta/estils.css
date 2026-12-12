@@ -1,161 +1,174 @@
 /* Proposta · Menú del menjador · Vedruna Escorial Vic
-   Titillium Web és la tipografia recomanada per la marca Vedruna.
-   Atkinson Hyperlegible, per als textos llargs i petits.
-   Tot servit des d'aquest mateix domini. */
+   Una sola família: Titillium Web, la del logo i la que recomana la marca
+   Vedruna, servida des d'aquest mateix domini. Pes màxim 700. */
 
 @font-face{font-family:"Titillium Web";font-style:normal;font-weight:400;font-display:swap;src:url("../../tipografies/titillium-web-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Titillium Web";font-style:normal;font-weight:600;font-display:swap;src:url("../../tipografies/titillium-web-latin-600-normal.woff2") format("woff2")}
 @font-face{font-family:"Titillium Web";font-style:normal;font-weight:700;font-display:swap;src:url("../../tipografies/titillium-web-latin-700-normal.woff2") format("woff2")}
-@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("../../tipografies/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2")}
-@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("../../tipografies/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2")}
 
 :root{
   --granat:#810023;
   --granat-fosc:#6B1728;
-  --vermell:#E0003F;          /* només accent: la marca d'avui */
-  --rosa:#FDF2F4;
+  --vermell:#E0003F;           /* només accent: la marca d'avui */
+  --rosa:#FBEFF1;
+  --fons:#F6F2F1;              /* el paper on van els dies */
   --tinta:#1D1A1B;
-  --gris:#5F585B;             /* 7,0:1 sobre blanc */
-  --linia:#E6E1E2;
-  --paper:#fff;
-  --marca:"Titillium Web", system-ui, sans-serif;
-  --text:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* escala 1,25 */
-  --t-1:.8125rem; --t0:1rem; --t1:1.25rem; --t2:1.5625rem; --t3:1.95rem;
+  --gris:#5F585B;              /* 6,9:1 sobre blanc */
+  --linia:#DED5D6;
+  --lletra:"Titillium Web", system-ui, -apple-system, "Segoe UI", sans-serif;
   --marge:20px;
+  --r:16px;
 }
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--tinta);font:17px/1.5 var(--text);-webkit-font-smoothing:antialiased}
-p,h1,h2,ol,dl,dd,fieldset{margin:0;padding:0}
+body{margin:0;background:var(--fons);color:var(--tinta);font:400 17px/1.45 var(--lletra);-webkit-font-smoothing:antialiased}
+p,h1,h2,ol,dl,dd,fieldset,legend{margin:0;padding:0}
+fieldset{border:0;min-width:0}
 button,input{font:inherit;color:inherit}
 a{color:var(--granat)}
 :focus-visible{outline:3px solid var(--granat);outline-offset:2px}
-.proper :focus-visible{outline-color:#fff}
+.banda :focus-visible{outline-color:#fff}
 .ocult{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.amplada{width:100%;max-width:1180px;margin:0 auto;padding-left:var(--marge);padding-right:var(--marge)}
+.amplada{width:100%;max-width:1240px;margin:0 auto;padding-left:var(--marge);padding-right:var(--marge)}
 
-/* ---------- capçalera: només el nom, la resta és contingut ---------- */
-.cap{border-bottom:1px solid var(--linia)}
-.cap .amplada{padding-top:16px;padding-bottom:14px}
-.escola{font:600 var(--t-1)/1.2 var(--marca);color:var(--gris)}
-h1{font:700 var(--t1)/1.15 var(--marca);color:var(--granat);margin-top:2px}
+/* ---------- 0. el logo de l'escola ---------- */
+.logo-barra{background:#fff;padding:16px 0 14px}
+.logo{display:block;height:42px;width:auto}
 
-.graella{padding-left:0;padding-right:0}
+/* ---------- 1. la banda: què és i quina setmana ---------- */
+.banda{background:var(--granat);color:#fff}
+.banda-dins{padding-top:20px;padding-bottom:18px}
+h1{font:700 1.75rem/1.1 var(--lletra);letter-spacing:-.01em}
+.setmana-tria{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.22)}
+.setmana-nom{text-align:center;line-height:1.15}
+.setmana-nom span{display:block;font:600 .9375rem/1.2 var(--lletra);color:rgba(255,255,255,.82)}
+.setmana-nom strong{display:block;font:700 clamp(1.1875rem,6.2vw,1.5rem)/1.15 var(--lletra);margin-top:2px;white-space:nowrap}
+.nav{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--granat);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s}
+.nav:active{transform:scale(.94)}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav:disabled{background:rgba(255,255,255,.14);color:rgba(255,255,255,.45);cursor:default}
 
-/* ---------- el pròxim dinar ---------- */
-.proper{background:var(--granat-fosc);color:#fff;padding:22px var(--marge) 24px}
-.quan{font:600 var(--t0)/1.3 var(--marca);color:rgba(255,255,255,.82)}
-.quan b{font-weight:700;color:#fff}
-.nota-avui{margin-top:6px;font:400 .94rem/1.4 var(--text);color:rgba(255,255,255,.82)}
-.plats{margin-top:14px}
-.plat{display:grid;grid-template-columns:64px 1fr;gap:0 12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.22);align-items:baseline}
-.plat dt{font:600 var(--t-1)/1.2 var(--marca);color:rgba(255,255,255,.75)}
-.plat dd{font:700 var(--t2)/1.12 var(--marca);letter-spacing:-.01em;text-wrap:balance}
-.plat.llarg dd{font-size:var(--t1);line-height:1.18}
-.plat.petit dd{font:400 var(--t0)/1.35 var(--text)}
-.plat.petit{padding:9px 0}
-.kcal{margin-top:10px;font:400 var(--t-1)/1.3 var(--text);color:rgba(255,255,255,.72)}
-.missatge{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22);font:700 var(--t2)/1.15 var(--marca);text-wrap:balance}
-.missatge + p{margin-top:8px;font:400 .94rem/1.4 var(--text);color:rgba(255,255,255,.82)}
+/* ---------- 2. la dieta: totes a la vista ---------- */
+.dietes{margin-top:22px}
+.dietes legend{font:700 .8125rem/1 var(--lletra);letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin-bottom:10px}
+.fila{display:flex;flex-direction:column;gap:8px}
+.grup{display:flex;flex-wrap:wrap;gap:8px}
+.grup-sense{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.grup-sense .grup{display:contents}
+.grup-nom{font:600 1rem/1 var(--lletra);color:var(--gris);padding:0 2px 0 4px}
+.opcio{position:relative;display:block;cursor:pointer}
+.opcio input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.opcio > span{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1.5px solid var(--linia);border-radius:22px;background:#fff;font:600 1rem/1.1 var(--lletra);color:var(--tinta);transition:background-color .15s,border-color .15s,color .15s}
+.opcio svg{width:18px;height:18px;margin-left:-4px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;display:none}
+.opcio:hover > span{border-color:var(--granat)}
+.opcio input:checked + span{background:var(--granat);border-color:var(--granat);color:#fff}
+.opcio input:checked + span svg{display:block}
+.opcio input:focus-visible + span{outline:3px solid var(--granat);outline-offset:2px}
 
-/* ---------- dieta ---------- */
-.dieta{border-bottom:1px solid var(--linia)}
-.dieta summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 var(--marge);cursor:pointer;font:400 var(--t0)/1.3 var(--marca)}
-.dieta summary::-webkit-details-marker{display:none}
-.dieta summary strong{font-weight:700;color:var(--granat)}
-.canvia{flex:none;font-weight:600;color:var(--granat);display:inline-flex;align-items:center;gap:6px}
-.canvia::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
-.dieta[open] .canvia::after{transform:translateY(2px) rotate(-135deg)}
-.dieta fieldset{border:0;padding:0 var(--marge) 10px}
-.opcio{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font:400 var(--t0)/1.25 var(--marca);border-top:1px solid var(--linia)}
-.opcio input{appearance:none;-webkit-appearance:none;margin:0;flex:none;width:20px;height:20px;border:2px solid var(--gris);border-radius:50%;display:grid;place-items:center}
-.opcio input::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--granat);transform:scale(0);transition:transform .15s}
-.opcio input:checked{border-color:var(--granat)}
-.opcio input:checked::before{transform:scale(1)}
-.opcio input:checked + span{font-weight:700;color:var(--granat)}
-
-.avis-dieta{display:flex;gap:10px;align-items:flex-start;background:var(--rosa);padding:14px var(--marge);border-bottom:1px solid #F3D9DF}
-.avis-dieta svg{flex:none;width:22px;height:22px;fill:var(--granat);margin-top:1px}
-.avis-dieta p{font-size:.95rem;line-height:1.4}
+.avis-dieta{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;background:var(--rosa);border-radius:12px;font-size:.9375rem;line-height:1.4;color:var(--tinta)}
+.avis-dieta svg{flex:none;width:20px;height:20px;fill:var(--granat);margin-top:1px}
 .avis-dieta strong{color:var(--granat)}
 
-/* ---------- la setmana ---------- */
-.setmana{padding:22px var(--marge) 8px}
-.setmana-cap{display:flex;align-items:center;gap:12px}
-.setmana-cap h2{flex:1;font:700 1.125rem/1.2 var(--marca);color:var(--tinta)}
-.nav{flex:none;width:44px;height:44px;border:1.5px solid var(--linia);background:var(--paper);border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--granat)}
-.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.nav:hover:not(:disabled){border-color:var(--granat)}
-.nav:disabled{color:#C9C2C4;cursor:default}
-.titols-taula{display:none}
+/* ---------- 3. els dies ---------- */
+.dies{list-style:none;margin-top:22px;display:grid;gap:10px}
+.dia{background:#fff;border-radius:var(--r);padding:16px 18px 16px}
+.dia-cap{display:flex;align-items:baseline;gap:6px;margin-bottom:10px;font:700 1.125rem/1.2 var(--lletra)}
+.dia-num{font-size:1.375rem;line-height:1}
+.dia-num{color:var(--granat)}
+.marca-avui{margin-left:auto;align-self:center;background:var(--vermell);color:#fff;font:700 .75rem/1 var(--lletra);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:6px}
+.plats > div{display:grid;grid-template-columns:30px 1fr;column-gap:4px;padding:2px 0}
+.plats dt{font:700 .8125rem/1.6 var(--lletra);color:var(--granat);padding-top:1px}
+.plats dd{font:600 1.0625rem/1.3 var(--lletra)}
+.plats .petit{margin-top:4px}
+.plats .petit dt{color:var(--gris);padding-top:2px}
+.plats .petit svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.plats .petit dd{font:400 .9375rem/1.35 var(--lletra);color:var(--gris)}
+.plats .nota-dia{display:block;margin-bottom:6px}
+.plats .nota-dia dd{display:inline-block;font:700 .8125rem/1 var(--lletra);letter-spacing:.04em;text-transform:uppercase;color:var(--granat);background:var(--rosa);padding:6px 8px;border-radius:6px}
+.kcal{margin-top:8px;padding-left:34px;font-size:.8125rem;color:var(--gris)}
+.nota{font:700 1.25rem/1.25 var(--lletra);color:var(--granat)}
 
-.dies{list-style:none;margin-top:14px}
-.dia{display:grid;grid-template-columns:52px 1fr;gap:0 14px;padding:14px 0;border-top:1px solid var(--linia);position:relative}
-.dia:last-child{border-bottom:1px solid var(--linia)}
-.qui{font-family:var(--marca);line-height:1}
-.qui small{display:block;font:600 var(--t-1)/1 var(--marca);color:var(--gris)}
-.qui b{display:block;font:700 var(--t3)/1 var(--marca);color:var(--granat);letter-spacing:-.02em;margin-top:3px}
-.qui i{display:inline-block;font-style:normal;font:700 .75rem/1 var(--marca);color:#fff;background:var(--vermell);padding:3px 6px 4px;margin-top:6px}
-.cos{min-width:0;align-self:center}
-.p1,.p2{font:600 1.0625rem/1.3 var(--marca)}
-.p2{margin-top:2px}
-.pst{margin-top:6px;font:400 .9rem/1.35 var(--text);color:var(--gris)}
-.sense{font:400 1rem/1.35 var(--text);color:var(--gris);align-self:center}
-.es{font:700 1.0625rem/1.3 var(--marca);color:var(--granat);align-self:center}
-/* Avui: una barra vermella al marge, no un bloc de color */
-.dia.avui::before{content:"";position:absolute;left:calc(var(--marge) * -1);top:-1px;bottom:-1px;width:5px;background:var(--vermell)}
-.dia.passat .qui b,.dia.passat .p1,.dia.passat .p2{color:var(--gris)}
-.dia.passat .p1,.dia.passat .p2{font-weight:400}
-.dia.festa .qui b{color:#8A8184}
+/* avui: el dia que més es mira */
+.dia.avui{background:var(--granat-fosc);color:#fff}
+.dia.avui .dia-num{color:#fff}
+.dia.avui .marca-avui{background:#fff;color:var(--vermell)}
+.dia.avui .plats dt{color:#F7C9D3}
+.dia.avui .plats .petit dt,.dia.avui .plats .petit dd,.dia.avui .kcal{color:rgba(255,255,255,.8)}
+.dia.avui .nota{color:#fff}
+.dia.avui .plats .nota-dia dd{background:#fff}
 
-.buit{padding:28px 0;color:var(--gris);border-top:1px solid var(--linia)}
-.buit strong{display:block;font:700 var(--t1)/1.25 var(--marca);color:var(--tinta);margin-bottom:4px}
+/* dies que ja han passat */
+.dia.passat{background:transparent;box-shadow:inset 0 0 0 1px var(--linia)}
+.dia.passat .dia-num,.dia.passat .plats dt,.dia.passat .plats dd{color:var(--gris)}
+.dia.passat .plats dd{font-weight:400}
 
-/* ---------- peu ---------- */
-footer{padding-top:24px;padding-bottom:44px;display:grid;gap:16px;font-size:.9rem;color:var(--gris)}
-.accions{display:flex;flex-wrap:wrap;gap:10px}
-.boto{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--granat);border-radius:22px;background:transparent;color:var(--granat);font:700 var(--t0)/1 var(--marca);text-decoration:none;cursor:pointer}
+/* dies sense menjador */
+.dia.tancat{background:transparent;box-shadow:inset 0 0 0 1.5px var(--linia);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding-top:14px;padding-bottom:14px}
+.dia.tancat .dia-cap{margin:0;color:var(--gris)}
+.dia.tancat .dia-num{color:var(--gris)}
+.dia.tancat.avui{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--granat)}
+.dia.tancat.avui .dia-cap,.dia.tancat.avui .dia-num{color:var(--granat)}
+.dia.tancat.avui .marca-avui{background:var(--vermell);color:#fff}
+.sense{font-size:.9375rem;color:var(--gris)}
+
+.buit{background:#fff;border-radius:var(--r);padding:24px 20px;color:var(--gris);font-size:.9375rem}
+.buit strong{display:block;font:700 1.125rem/1.25 var(--lletra);color:var(--tinta);margin-bottom:4px}
+
+/* ---------- 4. accions i peu ---------- */
+.accions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.boto{flex:1 1 220px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:24px;border:2px solid var(--granat);background:#fff;color:var(--granat);font:700 1rem/1 var(--lletra);text-decoration:none;cursor:pointer}
 .boto.ple{background:var(--granat);color:#fff}
-.enllac-vist{padding:10px 12px;background:var(--rosa);font-size:.92rem;color:var(--tinta);word-break:break-all;user-select:all}
-.avis{font-size:.85rem;line-height:1.5}
-.legal{padding-top:14px;border-top:1px solid var(--linia);font-size:.82rem;line-height:1.55}
+.boto:active{transform:scale(.98)}
+.enllac-vist{margin-top:10px;font-size:.9375rem;word-break:break-all;user-select:all}
+
+.peu{margin-top:36px;background:#fff;padding:24px 0 40px}
+.avis{font-size:.9375rem;line-height:1.5;color:var(--tinta);max-width:68ch}
+.legal{margin-top:14px;padding-top:14px;border-top:1px solid var(--linia);font-size:.8125rem;line-height:1.55;color:var(--gris);max-width:90ch}
 .legal a{color:var(--gris)}
 
-/* ---------- tauleta: la setmana passa a ser una taula ---------- */
-@media (min-width:720px){
+/* ---------- tauleta: cada dia, una fila amb la data a l'esquerra ---------- */
+@media (min-width:640px){
   :root{--marge:32px}
-  h1{font-size:var(--t2)}
-  .setmana-cap h2{font-size:var(--t1)}
-  .plat dd{font-size:var(--t3)}
-  .plat.llarg dd{font-size:var(--t2)}
-  .plat{grid-template-columns:96px 1fr}
-  .titols-taula,.dia{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr);gap:0 20px}
-  .titols-taula{display:grid;margin-top:18px;font:600 var(--t-1)/1.2 var(--marca);color:var(--gris)}
-  .dies{margin-top:8px}
-  .cos{display:contents}
-  .p1,.p2,.pst{align-self:start}
-  .dia{padding:16px 0}
-  .p2{margin-top:0}
-  .pst{margin-top:0;font-size:.95rem}
-  .sense,.es{grid-column:2 / -1}
+  .logo{height:44px}
+  .banda-dins{padding-top:26px;padding-bottom:22px}
+  h1{font-size:2.25rem}
+  .setmana-nom strong{font-size:1.75rem}
+  .dia{display:grid;grid-template-columns:132px 1fr;column-gap:20px;padding:18px 22px}
+  .dia-cap{grid-row:1/span 3;flex-direction:column;align-items:flex-start;gap:2px;margin:0}
+  .dia-nom{font-size:1rem}
+  .dia-num{font-size:2.25rem;line-height:1}
+  .marca-avui{margin:6px 0 0;align-self:flex-start}
+  .dia.tancat{display:grid;align-items:center}
+  .dia.tancat .dia-cap{grid-row:auto}
+  .dia.tancat .dia-num{font-size:1.5rem}
+  .boto{flex:0 0 auto}
 }
-/* ---------- ordinador: el pròxim dinar fix a l'esquerra ---------- */
-@media (min-width:1040px){
-  .cap .amplada{padding-top:22px;padding-bottom:18px}
-  .graella{display:grid;grid-template-columns:400px minmax(0,1fr);gap:0 48px;padding:32px var(--marge) 0;align-items:start}
-  .esquerra{position:sticky;top:24px}
-  .proper{padding:28px 28px 30px}
-  .plat{grid-template-columns:80px 1fr}
-  .plat dd{font-size:var(--t2)}
-  .plat.llarg dd{font-size:var(--t1)}
-  .dieta summary,.dieta fieldset{padding-left:0;padding-right:0}
-  .avis-dieta{padding:14px 16px;border:0;margin-top:12px}
-  .setmana{padding:0}
-  .setmana-cap h2{font-size:var(--t2)}
-  .dia.avui::before{left:-20px}
-  footer{margin-top:40px;padding-top:28px;background:linear-gradient(var(--linia),var(--linia)) var(--marge) 0/calc(100% - 2 * var(--marge)) 1px no-repeat}
+
+/* ---------- ordinador: la banda en una línia i la setmana en cinc columnes ---------- */
+@media (min-width:1100px){
+  .banda-dins{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding-top:30px;padding-bottom:28px}
+  h1{font-size:2.75rem}
+  .setmana-tria{margin:0;padding:0;border:0;min-width:440px}
+  .fila{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 20px}
+  .dies{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
+  .dia,.dia.tancat{display:block;padding:18px 18px 20px}
+  .dia-cap{flex-direction:row;align-items:baseline;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--linia)}
+  .dia.avui .dia-cap{border-color:rgba(255,255,255,.25)}
+  .dia-nom{font-size:1.0625rem}
+  .dia-num{font-size:1.0625rem;line-height:1.2}
+  .marca-avui{margin:0 0 0 auto;align-self:center}
+  .plats > div{grid-template-columns:1fr;padding:0 0 10px}
+  .plats dt{line-height:1.2;padding:0 0 2px}
+  .plats .petit{margin-top:0;padding-top:10px;border-top:1px dashed var(--linia)}
+  .dia.avui .plats .petit{border-color:rgba(255,255,255,.3)}
+  .plats .petit dt svg{display:none}
+  .plats .petit dt .ocult{position:static;width:auto;height:auto;clip:auto;white-space:normal}
+  .kcal{padding-left:0}
+  .dia.tancat .dia-cap{margin-bottom:12px}
+  .dia.tancat .dia-num{font-size:1.0625rem}
+  .buit{grid-column:1/-1}
 }
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
