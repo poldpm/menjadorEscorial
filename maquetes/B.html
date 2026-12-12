@@ -1,0 +1,57 @@
+<!doctype html><html lang="ca"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+/* B · AVUI, GRAN — la pregunta real és «què mengen avui». La resta, a mà. */
+body{background:#fff}
+header{background:var(--fosc);color:#fff;padding:18px 20px 16px}
+.escola{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;opacity:.7}
+h1{font:700 1.25rem/1.1 "BG";margin-top:4px}
+/* tira de la setmana */
+.tira{display:flex;gap:6px;padding:12px 20px;background:var(--fosc)}
+.tira a{flex:1;text-align:center;padding:9px 0 10px;border-radius:9px;color:rgba(255,255,255,.72);text-decoration:none;line-height:1.1}
+.tira a b{display:block;font:700 1.22rem "BG"}
+.tira a s{display:block;font-size:.68rem;text-decoration:none;letter-spacing:.04em;margin-top:3px;opacity:.85}
+.tira a.on{background:#fff;color:var(--granat)}
+/* heroi */
+.heroi{padding:26px 20px 22px;border-bottom:1px solid var(--linia)}
+.quan{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--granat);font-weight:700}
+.heroi h2{font:700 2.05rem/1.08 "BG";letter-spacing:-.025em;margin:8px 0 2px}
+.heroi .seg{font:500 1.42rem/1.18 "BG";color:#3B3537;margin-top:16px}
+.et{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);font-weight:700}
+.extra{margin-top:20px;padding-top:16px;border-top:1px dashed var(--linia);display:grid;gap:10px}
+.extra div{display:flex;gap:10px;align-items:baseline}
+.extra span{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);min-width:112px;font-weight:700}
+.extra p{font-size:1rem}
+.sopar{margin-top:18px;background:#FDF2F4;border-radius:10px;padding:12px 14px;font-size:.95rem}
+.sopar b{color:var(--granat)}
+/* resta de la setmana */
+.resta{padding:18px 20px 34px}
+.resta h3{font:500 .95rem "BG";color:var(--gris);letter-spacing:.02em;margin-bottom:10px}
+.fila{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--linia);align-items:baseline}
+.fila i{font-style:normal;font:700 1rem "BG";color:var(--granat);min-width:58px}
+.fila p{font-size:.97rem;line-height:1.35}
+.fila p em{font-style:normal;color:var(--gris)}
+</style></head><body>
+<header><p class="escola">Vedruna Escorial Vic</p><h1>Menú del menjador</h1></header>
+<nav class="tira">
+ <a href="#"><b>14</b><s>dl</s></a><a href="#" class="on"><b>15</b><s>dt</s></a>
+ <a href="#"><b>16</b><s>dc</s></a><a href="#"><b>17</b><s>dj</s></a><a href="#"><b>18</b><s>dv</s></a>
+</nav>
+<section class="heroi">
+  <p class="quan">Avui, dimarts 15</p>
+  <p class="et" style="margin-top:14px">Primer</p>
+  <h2>Mongetes seques estofades amb verdures</h2>
+  <p class="et" style="margin-top:18px">Segon</p>
+  <p class="seg">Truita francesa</p>
+  <div class="extra">
+    <div><span>Acompanyament</span><p>Enciam i tomàquet</p></div>
+    <div><span>Postres</span><p>Fruita fresca</p></div>
+  </div>
+  <p class="sopar"><b>Per sopar:</b> verdura i peix o carn</p>
+</section>
+<section class="resta">
+  <h3>La resta de la setmana</h3>
+  <div class="fila"><i>Dc 16</i><p>Coliflor al vapor amb patates <em>·</em> Mandonguilles vegetals a la jardinera</p></div>
+  <div class="fila"><i>Dj 17</i><p>Sopa casolana d'au amb galets <em>·</em> Pollastre a la catalana</p></div>
+  <div class="fila"><i>Dv 18</i><p>Crema de verdures amb crostons <em>·</em> Salmó al forn/planxa</p></div>
+  <div class="fila"><i>Dl 14</i><p><em>Sopa casolana de peix amb arròs · Salsitxes al forn/planxa</em></p></div>
+</section>
+</body></html>

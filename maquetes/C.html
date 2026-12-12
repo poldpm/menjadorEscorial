@@ -1,0 +1,60 @@
+<!doctype html><html lang="ca"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+/* C · SISTEMA DE SIGNES — un joc de traços propi diu de què va el dia abans de llegir-lo */
+body{background:#fff}
+header{background:var(--fosc);color:#fff;padding:20px 20px 22px}
+.escola{font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;opacity:.72}
+h1{font:700 1.55rem/1.1 "BG";letter-spacing:-.02em;margin:5px 0 15px}
+.setmana{display:flex;align-items:center;gap:12px}
+.setmana b{flex:1;font:500 1.02rem "BG";text-align:center}
+.fl{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center}
+.llegenda{display:flex;flex-wrap:wrap;gap:9px 15px;padding:12px 20px;background:#FDF2F4;font-size:.76rem;color:var(--gris);align-items:center}
+.llegenda span{display:flex;gap:5px;align-items:center;white-space:nowrap}
+.llegenda svg{width:19px;height:19px}
+main{padding:4px 20px 34px}
+.dia{display:grid;grid-template-columns:62px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--linia)}
+.esq{display:grid;gap:9px;justify-items:center}
+.n{font:700 1.75rem/1 "BG";color:var(--granat);letter-spacing:-.02em}
+.dn{font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--gris);margin-top:-5px}
+.signes{display:grid;gap:6px;margin-top:3px}
+.sg{width:40px;height:40px;border-radius:50%;background:#FDF2F4;display:grid;place-items:center}
+.sg svg{width:24px;height:24px}
+.pl{display:grid;gap:11px}
+.p em{font-style:normal;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gris);font-weight:700;display:block;margin-bottom:2px}
+.p p{font:500 1.17rem/1.22 "BG";letter-spacing:-.005em}
+.p.s p{font:400 .97rem/1.35 "AH";color:#4A4446}
+.avui{background:var(--granat);color:#fff;margin:0 -20px;padding:20px;border:0}
+.avui .n,.avui .dn{color:#fff}
+.avui .sg{background:rgba(255,255,255,.16)}
+.avui .sg svg{stroke:#fff}
+.avui .p em{color:rgba(255,255,255,.8)}
+.avui .p.s p{color:rgba(255,255,255,.9)}
+svg{fill:none;stroke:var(--granat);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<header><p class="escola">Vedruna Escorial Vic</p><h1>Menú del menjador</h1>
+<div class="setmana"><div class="fl">‹</div><b>Del 14 al 18 de desembre</b><div class="fl">›</div></div></header>
+<div class="llegenda" id="lg"></div>
+<main id="m"></main>
+<script>
+var S={
+ verdura:'<svg viewBox="0 0 24 24"><path d="M20 4C11 4 5 8 5 14c0 3 2 5 5 5 6 0 9-6 10-15Z"/><path d="M4 20c3-5 7-9 12-12"/></svg>',
+ llegum:'<svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.4"/><circle cx="16" cy="11" r="3.4"/><circle cx="11" cy="17" r="3.4"/></svg>',
+ pasta:'<svg viewBox="0 0 24 24"><path d="M3 8c3-2.6 6-2.6 9 0s6 2.6 9 0"/><path d="M3 13c3-2.6 6-2.6 9 0s6 2.6 9 0"/><path d="M3 18c3-2.6 6-2.6 9 0s6 2.6 9 0"/></svg>',
+ peix:'<svg viewBox="0 0 24 24"><path d="M3 12c3-4.2 7-6.3 11-6.3 2.8 0 5 1.2 7 3.3-2 4.6-6 8-11 8-3 0-5.4-1.6-7-5Z"/><path d="M21 9l-3 3 3 3"/><circle cx="8" cy="11" r=".9" fill="currentColor" stroke="none"/></svg>',
+ carn:'<svg viewBox="0 0 24 24"><path d="M14 4c3.3 0 6 2.5 6 5.6 0 3-2.3 5.2-5.3 5.5l-5 4.4a2.6 2.6 0 0 1-4-3.4l4-4.6C9.3 8.4 10.9 4 14 4Z"/></svg>',
+ ou:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="13.5" rx="6" ry="7.5"/><path d="M9 12.5c.4-2.6 1.6-4.3 3-5"/></svg>'};
+var NOM={verdura:'Verdura',llegum:'Llegum',pasta:'Pasta o arròs',peix:'Peix',carn:'Carn',ou:'Ou'};
+document.getElementById('lg').innerHTML=['verdura','llegum','pasta','peix','carn','ou'].map(function(k){
+ return '<span>'+S[k]+NOM[k]+'</span>'}).join('');
+var d=[["14","Dilluns","Sopa casolana de peix amb arròs","Salsitxes al forn/planxa","Enciam i pastanaga","fruita fresca","pasta","carn"],
+["15","Dimarts","Mongetes seques estofades amb verdures","Truita francesa","Enciam i tomàquet","fruita fresca","llegum","ou"],
+["16","Dimecres","Coliflor al vapor amb patates","Mandonguilles vegetals a la jardinera","","fruita fresca","verdura","llegum"],
+["17","Dijous","Sopa casolana d'au amb galets","Pollastre a la catalana (panses i pinyons)","","postres nadalenques","pasta","carn"],
+["18","Divendres","Crema de verdures amb crostons","Salmó al forn/planxa","Enciam i blat de moro","fruita fresca","verdura","peix"]];
+document.getElementById('m').innerHTML=d.map(function(x,i){
+ return '<article class="dia'+(i===1?' avui':'')+'"><div class="esq"><div><div class="n">'+x[0]+'</div><div class="dn">'+({Dilluns:'dl',Dimarts:'dt',Dimecres:'dc',Dijous:'dj',Divendres:'dv'})[x[1]]+'</div></div>'+
+ '<div class="signes"><div class="sg">'+S[x[6]]+'</div><div class="sg">'+S[x[7]]+'</div></div></div>'+
+ '<div class="pl"><div class="p"><em>Primer</em><p>'+x[2]+'</p></div>'+
+ '<div class="p"><em>Segon</em><p>'+x[3]+'</p></div>'+
+ (x[4]?'<div class="p s"><em>Acompanyament</em><p>'+x[4]+'</p></div>':'')+
+ '<div class="p s"><em>Postres</em><p>'+x[5]+'</p></div></div></article>'}).join('');
+</script></body></html>

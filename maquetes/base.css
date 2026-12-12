@@ -1,0 +1,7 @@
+@font-face{font-family:"AH";src:url("../tipografies/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"AH";src:url("../tipografies/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"BG";src:url("../tipografies/bricolage-grotesque-latin-500-normal.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"BG";src:url("../tipografies/bricolage-grotesque-latin-700-normal.woff2") format("woff2");font-weight:700}
+*{box-sizing:border-box;margin:0}
+:root{--granat:#810023;--fosc:#6B1728;--tinta:#1E1A1B;--gris:#6B6568;--linia:#E4E0E1}
+body{font:17px/1.45 "AH",sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased}

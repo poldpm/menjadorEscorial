@@ -1,0 +1,44 @@
+<!doctype html><html lang="ca"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+/* A · CARTA DEL DIA — el plat mana, com en una carta de restaurant */
+body{background:#F7F3EE}
+header{background:var(--fosc);color:#fff;padding:22px 20px 24px}
+.escola{font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;opacity:.72}
+h1{font:700 1.7rem/1.1 "BG";letter-spacing:-.02em;margin:6px 0 16px}
+.setmana{display:flex;align-items:center;gap:12px}
+.setmana b{flex:1;font:500 1.05rem/1.2 "BG";text-align:center}
+.fl{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:1.2rem}
+.dietes{display:flex;gap:7px;padding:14px 20px 2px;flex-wrap:wrap}
+.dietes span{border:1.5px solid var(--linia);background:#fff;border-radius:999px;padding:7px 13px;font-size:.9rem}
+.dietes .on{background:var(--granat);border-color:var(--granat);color:#fff}
+main{padding:14px 20px 36px;display:grid;gap:14px}
+.carta{background:#fff;border-radius:4px;padding:0 0 20px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.tab{display:flex;align-items:baseline;gap:9px;padding:14px 20px 12px;border-bottom:1px solid var(--linia)}
+.tab i{font:700 1.15rem/1 "BG";font-style:normal;color:var(--granat)}
+.tab span{font-size:.86rem;color:var(--gris);letter-spacing:.02em}
+.cos{padding:16px 20px 0;display:grid;gap:15px}
+.c{display:grid;gap:3px}
+.c em{font-style:normal;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--granat);font-weight:700}
+.c p{font:500 1.28rem/1.24 "BG";letter-spacing:-.01em}
+.c.sec p{font:400 1rem/1.35 "AH";color:#4A4446}
+.avui{outline:2px solid var(--granat)}
+.avui .tab{background:var(--granat)}
+.avui .tab i,.avui .tab span{color:#fff}
+.avui .tab span::after{content:" · avui";opacity:.75}
+</style></head><body>
+<header><p class="escola">Vedruna Escorial Vic</p><h1>Menú del menjador</h1>
+<div class="setmana"><div class="fl">‹</div><b>Del 14 al 18 de desembre</b><div class="fl">›</div></div></header>
+<nav class="dietes"><span class="on">General</span><span>Sense gluten</span><span>Sense lactosa</span><span>Sense ou</span><span>Sense peix</span><span>+3</span></nav>
+<main id="m"></main>
+<script>
+var d=[["14","Dilluns","Sopa casolana de peix amb arròs","Salsitxes al forn/planxa","Enciam i pastanaga","fruita fresca"],
+["15","Dimarts","Mongetes seques estofades amb verdures","Truita francesa","Enciam i tomàquet","fruita fresca"],
+["16","Dimecres","Coliflor al vapor amb patates","Mandonguilles vegetals a la jardinera","","fruita fresca"],
+["17","Dijous","Sopa casolana d'au amb galets","Pollastre a la catalana (panses i pinyons)","","postres nadalenques"],
+["18","Divendres","Crema de verdures amb crostons","Salmó al forn/planxa","Enciam i blat de moro","fruita fresca"]];
+document.getElementById('m').innerHTML=d.map(function(x,i){
+ return '<article class="carta'+(i===1?' avui':'')+'"><div class="tab"><i>'+x[0]+'</i><span>'+x[1]+'</span></div><div class="cos">'+
+ '<div class="c"><em>Primer</em><p>'+x[2]+'</p></div>'+
+ '<div class="c"><em>Segon</em><p>'+x[3]+'</p></div>'+
+ (x[4]?'<div class="c sec"><em>Acompanyament</em><p>'+x[4]+'</p></div>':'')+
+ '<div class="c sec"><em>Postres</em><p>'+x[5]+'</p></div></div></article>'}).join('');
+</script></body></html>
