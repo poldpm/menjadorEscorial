@@ -48,9 +48,20 @@ Si no hi són, mira també la pàgina del Sites, que és on de vegades els penge
 
 Per a cada PDF que encara no estigui publicat (del mes actual endavant):
 
-1. Llegeix-ne el text amb el connector del Drive (`read_file_content`).
-2. Desa'l tal qual a un fitxer, sense arreglar-lo ni resumir-lo.
-3. Publica'l:
+⚠ **No facis servir `read_file_content`.** Treu el text però no el color, i
+l'empresa amaga els dies sense menjador (vacances) posant els plats de la
+plantilla en **lletra blanca**. Amb aquell text, la web va arribar a dir que hi
+havia menú el dia de Nadal (desembre de 2026). Fes-ho així:
+
+1. Baixa el PDF (`download_file_content`) i torna'l a pujar al Drive convertit
+   a Document de Google (`create_file` amb `contentMimeType: application/pdf`).
+2. Llegeix aquest document amb `read_doc` (connector de Google Docs) i desa
+   el JSON tal qual a un fitxer.
+3. Treu-ne el text amb les marques del text blanc:
+   `node eines/text-del-doc.js doc.json > text.txt`
+   (ha de dir quants trossos amagats ha trobat; desembre de 2026 en tenia ~100).
+4. Envia el document temporal a la paperera (`trash_file`).
+5. Publica'l:
 
 ```bash
 node eines/publica.js afegeix \
@@ -120,6 +131,13 @@ El lector és `eines/parser.js`, i és **el mateix codi** que hi ha dins del
 deixaran de llegir igual.
 
 Coses que ja han passat i que el lector contempla:
+
+- Els dies sense menjador (vacances de Nadal...) el PDF no els esborra: hi
+  deixa els plats de la plantilla en lletra blanca i un dibuix a sobre. El
+  lector rep aquest text marcat (`⟦…⟧`) i, si els dos plats d'un dia són en
+  blanc a la seva casella, el dia queda com a «No hi ha servei de menjador».
+  `publica.js` no publica cap text sense aquestes marques.
+- Dues caselles de postres enganxades (`...fruita frescaPa sense gluten...`).
 
 - Els al·lèrgens de la capçalera s'enganxen al nom del plat (`Paella marinera
   LLET OU PEIX...`). Es treuen perquè els plats mai no van en majúscules.

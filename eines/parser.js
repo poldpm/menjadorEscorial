@@ -4,8 +4,22 @@
 var MESOS = ['GENER','FEBRER','MARÇ','ABRIL','MAIG','JUNY','JULIOL','AGOST','SETEMBRE','OCTUBRE','NOVEMBRE','DESEMBRE'];
 var DIES = ['Dilluns','Dimarts','Dimecres','Dijous','Divendres'];
 
+// Text amagat del PDF. L'empresa fa el menú amb Excel i, els dies que no hi
+// ha menjador (vacances de Nadal...), no esborra els plats de la plantilla:
+// els posa en lletra BLANCA i hi enganxa un dibuix a sobre. Al paper no es
+// veuen, però el text hi és, i abans el lector els publicava com si fossin de
+// debò (desembre de 2026: menú el dia de Nadal i l'1 de gener).
+// Qui extreu el text (extreureText a Code.gs, text-del-doc.js) embolica el
+// text blanc entre aquests dos signes, i aquí se'n treuen les conclusions.
+var OCULT_INI = '\u27E6', OCULT_FI = '\u27E7';
+var RE_OCULT = /\u27E6[^\u27E7]*\u27E7/g;
+
 function parsejarMenu(text) {
-  var t = String(text).replace(/\\-/g, '-').replace(/\s+/g, ' ').trim();
+  var ambMarques = String(text).replace(/\\-/g, '-').replace(/\s+/g, ' ').trim();
+  var hiHaOcult = ambMarques.indexOf(OCULT_INI) >= 0;
+  // El text de sempre, sense els signes (el contingut amagat hi és: les
+  // comprovacions de posició de la graella compten amb totes les caselles).
+  var t = ambMarques.replace(/[\u27E6\u27E7]/g, ' ').replace(/\s+/g, ' ').trim();
 
   // 1. Mes i any
   var mRe = new RegExp('(' + MESOS.join('|') + ') (20\\d\\d)', 'i');
@@ -99,6 +113,46 @@ function parsejarMenu(text) {
     if (buits.length === 1) dies[buits[0]].nota = nota;  // només si no hi ha dubte de quin dia és
   });
 
+  // 7. Dies amagats. A cada setmana de la graella, els plats surten fila a
+  // fila en l'ordre dels dies (dilluns, dimarts...). Busco la casella de cada
+  // dia en aquest ordre i miro si és en lletra blanca. Si els dos plats del dia
+  // ho són, aquell dia no hi ha menjador. No n'hi ha prou de buscar el nom: el
+  // mateix plat pot sortir visible un altre dia de la mateixa setmana.
+  if (hiHaOcult) {
+    var iL = ambMarques.search(/Setmana[^\d]{0,24}1\s*(?:\S{1,4}\s+)?Dilluns\s+Primer/);
+    var setVis = setmanesAmbColor(iL > 0 ? ambMarques.slice(0, iL) : ambMarques);
+    if (setVis.length === setmanes) {
+      setVis.forEach(function (bloc, setmana) {
+        var dd = [];
+        for (var j = 0; j < 5; j++) {
+          var kk = new Date(dilluns1.getTime() + (setmana * 7 + j) * 86400000).toISOString().slice(0, 10);
+          if (dies[kk] && (dies[kk].primer || dies[kk].segon)) dd.push(kk);
+        }
+        var estat = {};  // dia → { amagat: n, visible: n }
+        ['primer', 'segon'].forEach(function (camp) {
+          var cursor = 0;
+          dd.forEach(function (kk) {
+            var nom = dies[kk][camp];
+            if (!nom) return;
+            var tros = nom.slice(0, 14), i = bloc.pla.indexOf(tros, cursor);
+            if (i < 0) return;  // no el trobo: no en dic res
+            cursor = i + tros.length;
+            estat[kk] = estat[kk] || { amagat: 0, visible: 0 };
+            if (bloc.amagat[i]) estat[kk].amagat++; else estat[kk].visible++;
+          });
+        });
+        dd.forEach(function (kk) {
+          var e = estat[kk];
+          // En el dubte (un plat que no trobo), el dia es publica.
+          var plats = (dies[kk].primer ? 1 : 0) + (dies[kk].segon ? 1 : 0);
+          if (e && e.visible === 0 && e.amagat === plats) {
+            dies[kk] = { primer: '', segon: '', guarnicio: '', postres: '', kcal: null };
+          }
+        });
+      });
+    }
+  }
+
   // Treure dies fora del mes que estiguin buits; la resta, festius
   claus.forEach(function (k) {
     var d = dies[k];
@@ -130,6 +184,28 @@ var TALL = /^(?:Llistat|Kcal|Pots|Els|La|El|Men[úu]|Pa|Setmana|Dieta|Fruita|Enc
  * minúscules. Els noms dels plats comencen amb majúscula, i així no s'hi colen.
  */
 /**
+ * Cada setmana de la graella, amb el text i, lletra per lletra, si és blanca.
+ * Parteix per les files de números dels dies ("21 22 23 24 25") comptant
+ * també les que són en blanc (l'última setmana de desembre de 2026 ho era
+ * sencera, números inclosos).
+ */
+function setmanesAmbColor(ambMarques) {
+  var pla = '', amagat = [], dins = false;
+  for (var i = 0; i < ambMarques.length; i++) {
+    var c = ambMarques.charAt(i);
+    if (c === OCULT_INI) { dins = true; continue; }
+    if (c === OCULT_FI) { dins = false; continue; }
+    pla += c; amagat.push(dins);
+  }
+  var re = /(?:^|\s)(\d{2} \d{2} \d{2} \d{2} \d{2})(?=\s)/g, inicis = [], m;
+  while ((m = re.exec(pla)) !== null) inicis.push(m.index + m[0].length - m[1].length);
+  return inicis.map(function (ini, n) {
+    var fi = n + 1 < inicis.length ? inicis[n + 1] : pla.length;
+    return { pla: pla.slice(ini, fi), amagat: amagat.slice(ini, fi) };
+  });
+}
+
+/**
  * Parteix la graella en blocs, un per setmana. El que separa una setmana de
  * la següent són les files de números dels dies ("23 24 25 26 27").
  */
@@ -146,6 +222,8 @@ function blocsDeLaGraella(graella) {
  * de vegades cauen enmig de la fila i la partien pel mig: es treuen abans.
  */
 function postresDeLaFila(bloc) {
+  // De vegades dues caselles surten enganxades: "...fruita frescaPa sense gluten..."
+  bloc = String(bloc).replace(/([a-zà-ÿ)])(?=Pa (?:blanc|integral|sense|s\/|\S+ i ))/g, '$1 ');
   return treureRetols(bloc).match(/\bPa (?:blanc\/integral|integral|blanc|sense gluten|sense lactosa|\S+) i (?:fruita fresca|iogurt(?: natural| de soja| sense lactosa)?|\S+ \S+)(?: s\/\S+)?/g) || [];
 }
 
@@ -231,4 +309,4 @@ function completarNom(nom, graella) {
 }
 
 
-module.exports={parsejarMenu:parsejarMenu};
+module.exports={parsejarMenu:parsejarMenu, OCULT_INI:OCULT_INI, OCULT_FI:OCULT_FI};

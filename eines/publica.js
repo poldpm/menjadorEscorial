@@ -8,7 +8,8 @@
  *   node eines/publica.js afegeix --clau sense-gluten --nom "Sense gluten" --ordre 1 \
  *                                 --pdf <id_del_drive> --text fitxer.txt
  *       Llegeix el text del PDF, el comprova i l'afegeix. Si alguna comprovació
- *       falla, NO toca el menus.json i surt amb error.
+ *       falla, NO toca el menus.json i surt amb error. El text ha de sortir
+ *       d'eines/text-del-doc.js, que marca el que el PDF té en lletra blanca.
  *
  *   node eines/publica.js nota --dia 2026-12-19 --text "Dinar especial de Nadal"
  *       Posa una nota a un dia sense plats (dinars especials).
@@ -34,7 +35,7 @@ function comprovar(r, text) {
   var ambPlats = dies.filter(function (k) { return r.dies[k].primer || r.dies[k].segon; });
   if (ambPlats.length < 12) problemes.push('només ' + ambPlats.length + ' dies amb plats');
 
-  var pla = String(text).replace(/\s+/g, ' ');
+  var pla = String(text).replace(/[\u27E6\u27E7]/g, ' ').replace(/\s+/g, ' ');
   var MAJ = /(?:^|\s)[A-ZÀÁÈÉÍÏÒÓÚÜÇÑ][A-ZÀÁÈÉÍÏÒÓÚÜÇÑ0-9·’-]+(?:\s+[A-ZÀÁÈÉÍÏÒÓÚÜÇÑ][A-ZÀÁÈÉÍÏÒÓÚÜÇÑ0-9·’-]+)+/;
 
   dies.forEach(function (k) {
@@ -139,6 +140,15 @@ function afegeix() {
   var a = args();
   ['clau', 'nom', 'text'].forEach(function (k) { if (!a[k]) { console.error('Falta --' + k); process.exit(2); } });
   var text = fs.readFileSync(a.text, 'utf8');
+  // Sense les marques de text blanc no es poden veure els dies amagats del
+  // PDF (vacances amb els plats de la plantilla en blanc): no es publica.
+  // Cal treure el text amb eines/text-del-doc.js. Vegeu ACTUALITZAR.md.
+  if (text.indexOf(parser.OCULT_INI) < 0 && !a['sense-marques']) {
+    console.error('NO PUBLICO: aquest text no diu quines parts del PDF són en lletra blanca.');
+    console.error('Treu-lo amb eines/text-del-doc.js (vegeu ACTUALITZAR.md). Si de debò el PDF');
+    console.error('no té res amagat, torna-ho a provar amb --sense-marques si.');
+    process.exit(1);
+  }
   var r;
   try { r = parser.parsejarMenu(text); }
   catch (e) { console.error('NO PUBLICO: el lector ha fallat → ' + e.message); process.exit(1); }
@@ -160,6 +170,23 @@ function afegeix() {
     var seg = mesClau(new Date(r.any, r.mes, 1), 1);
     if (!d.pdfs[seg + '|' + a.clau]) d.pdfs[seg + '|' + a.clau] = d.pdfs[mes + '|' + a.clau];
   }
+  // Els dies que aquest PDF cobreix i que ja no hi surten (per exemple, els
+  // que abans es publicaven per error des del text amagat) es treuen. Els d'un
+  // altre mes, només si aquell mes no té el seu propi PDF publicat.
+  var aquest = a.pdf || '';
+  var u = new Date(Date.UTC(r.any, r.mes, 1)), fiMes = new Date(Date.UTC(r.any, r.mes + 1, 0));
+  var desde = new Date(u.getTime() - ((u.getUTCDay() + 6) % 7) * 86400000);
+  var fins = new Date(fiMes.getTime() + (7 - ((fiMes.getUTCDay() + 6) % 7)) * 86400000);
+  var trets = [];
+  Object.keys(d.dies).forEach(function (dia) {
+    if (dia < desde.toISOString().slice(0, 10) || dia >= fins.toISOString().slice(0, 10)) return;
+    if (r.dies[dia] || !d.dies[dia][a.clau]) return;
+    var altre = d.pdfs[dia.slice(0, 7) + '|' + a.clau];
+    if (dia.slice(0, 7) !== mes && altre && (!aquest || altre.indexOf(aquest) < 0)) return;
+    delete d.dies[dia][a.clau];
+    if (!Object.keys(d.dies[dia]).length) delete d.dies[dia];
+    trets.push(dia);
+  });
   Object.keys(r.dies).forEach(function (dia) {
     if (!d.dies[dia]) { d.dies[dia] = {}; }
     if (!d.dies[dia][a.clau]) nous++;
@@ -172,6 +199,7 @@ function afegeix() {
     }
   });
   desar(d);
+  if (trets.length) console.log('Trets (ja no surten al PDF): ' + trets.join(', '));
   console.log('PUBLICAT  ' + a.clau + '  ' + MESOS[r.mes] + ' ' + r.any +
               '  (' + Object.keys(r.dies).length + ' dies, ' + nous + ' de nous)');
   var sensePostres = Object.keys(r.dies).filter(function (dia) {
