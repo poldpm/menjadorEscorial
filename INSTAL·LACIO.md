@@ -144,10 +144,12 @@ estaria fent una petició a un servidor de Microsoft, que és justament el que h
 tret traient les tipografies de Google. A més, caldria obrir la política de
 contingut per deixar-ho passar.
 
-Si en compartir l'enllaç per WhatsApp no surt la imatge, poseu l'adreça sencera
-a l'etiqueta `og:image` de l'`index.html` (per exemple
-`https://escorialvic.org/menjador/portada.png`): alguns serveis no entenen les
-adreces relatives.
+L'etiqueta `og:image` de l'`index.html` porta l'adreça sencera de `portada.png`,
+perquè alguns serveis (WhatsApp, per exemple) no entenen les adreces relatives.
+**Quan la pàgina passi al domini de l'escola, canvieu-la** (per exemple a
+`https://escorialvic.org/menjador/portada.png?v=2`). El `?v=` serveix perquè
+WhatsApp i companyia tornin a baixar la imatge quan canvia: si refeu la
+portada, pugeu-ne el número.
 
 ---
 
