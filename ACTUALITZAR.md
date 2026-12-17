@@ -89,6 +89,24 @@ Claus i ordre de les dietes (fes-les servir sempre iguals):
 Si apareix una dieta nova, posa-li una clau en minúscules i amb guions, i ordre 7
 o més.
 
+**Diabètics: només l'enllaç al PDF, mai els plats.** Des de gener de 2027 hi ha
+`Diabètic 5R` i `Diabètic 6,5R sense porc`. Aquests PDF només tenen la graella,
+amb les racions d'hidrats al costat de cada plat («152 g arròs bullit = 4r»), i
+no el llistat que fa servir el lector. En Pol va decidir (17/12/2026) que la web
+no en copiï res: les famílies hi calculen la insulina i un número mal llegit
+seria greu. La web hi posa una caixa amb el botó al PDF oficial.
+
+```bash
+node eines/publica.js pdf --clau diabetic-5r --nom "Diabètic 5R" --ordre 60 \
+  --mes 2027-01 --pdf <id_del_fitxer_al_drive>
+node eines/publica.js pdf --clau diabetic-6-5r-sense-porc --nom "Diabètic 6,5R sense porc" \
+  --ordre 60 --mes 2027-01 --pdf <id_del_fitxer_al_drive>
+```
+
+Una dieta és «només PDF» perquè té PDF però cap dia a `dies`: no cal cap camp
+nou (el validador del web de l'escola només accepta `nom` i `ordre`). L'Apps
+Script ho fa sol amb qualsevol fitxer que porti «Diabètic» al nom.
+
 ### 4. Dinars especials
 
 Alguns dies el PDF no diu els plats, només que hi ha un dinar especial

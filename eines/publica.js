@@ -13,6 +13,12 @@
  *
  *   node eines/publica.js nota --dia 2026-12-19 --text "Dinar especial de Nadal"
  *       Posa una nota a un dia sense plats (dinars especials).
+ *
+ *   node eines/publica.js pdf --clau diabetic-5r --nom "Diabètic 5R" --ordre 60 \
+ *                             --mes 2027-01 --pdf <id_del_drive>
+ *       Dietes «només PDF» (els diabètics): no se'n llegeix cap plat, perquè
+ *       porten les racions d'hidrats i no s'han de copiar. La web hi posa
+ *       només l'enllaç al PDF oficial. Decidit per en Pol el 17/12/2026.
  */
 var fs = require('fs');
 var path = require('path');
@@ -61,7 +67,11 @@ function desar(d) {
   Object.keys(d.dies).forEach(function (k) { if (k < limit) delete d.dies[k]; });
   var vives = {};
   Object.keys(d.dies).forEach(function (k) { Object.keys(d.dies[k]).forEach(function (c) { vives[c] = 1; }); });
+  // Les dietes «només PDF» (diabètics) no tenen dies: viuen mentre tinguin un PDF recent.
+  Object.keys(d.pdfs).forEach(function (k) { var p = k.split('|'); if (p[0] >= limit.slice(0, 7)) vives[p[1]] = 1; });
   Object.keys(d.dietes).forEach(function (c) { if (!vives[c]) delete d.dietes[c]; });
+  // Cap PDF d'una dieta que ja no hi és: el validador del web de l'escola el rebutjaria.
+  Object.keys(d.pdfs).forEach(function (k) { if (!d.dietes[k.split('|')[1]]) delete d.pdfs[k]; });
   d.actualitzat = new Date().toISOString();
   fs.writeFileSync(FITXER, JSON.stringify(d));
 }
@@ -79,6 +89,11 @@ function estat() {
   console.log('Actualitzat fa ' + edat + ' dies (' + (d.actualitzat || '?') + ')');
   console.log('Dies publicats: ' + dies.length + (dies.length ? '  (' + dies[0] + ' → ' + dies[dies.length - 1] + ')' : ''));
   console.log('Dietes: ' + Object.keys(d.dietes).map(function (c) { return c; }).join(', '));
+  var nomesPdf = Object.keys(d.pdfs).filter(function (k) {
+    var c = k.split('|')[1];
+    return !dies.some(function (dia) { return d.dies[dia][c]; });
+  }).sort();
+  if (nomesPdf.length) console.log('Només PDF (sense plats a la web): ' + nomesPdf.map(function (k) { return k.replace('|', ' '); }).join(', '));
 
   var permes = {};
   dies.forEach(function (k) {
@@ -226,8 +241,25 @@ function nota() {
   console.log('Nota posada al ' + a.dia + ' en ' + Object.keys(d.dies[a.dia]).length + ' dietes.');
 }
 
+// ---------- pdf (dietes només amb l'enllaç) ----------
+function pdf() {
+  var a = args();
+  ['clau', 'nom', 'mes', 'pdf'].forEach(function (k) { if (!a[k]) { console.error('Falta --' + k); process.exit(2); } });
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(a.clau)) { console.error('Clau estranya: ' + a.clau); process.exit(2); }
+  if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(a.mes)) { console.error('--mes ha de ser AAAA-MM'); process.exit(2); }
+  if (!/^[\w-]{20,}$/.test(a.pdf)) { console.error('--pdf ha de ser l\'id del fitxer al Drive'); process.exit(2); }
+  var d = llegir();
+  var teDies = Object.keys(d.dies).some(function (k) { return d.dies[k][a.clau]; });
+  if (teDies) { console.error('NO PUBLICO: ' + a.clau + ' ja té plats publicats; no pot ser «només PDF».'); process.exit(1); }
+  d.dietes[a.clau] = { nom: a.nom, ordre: a.ordre ? +a.ordre : 60 };
+  d.pdfs[a.mes + '|' + a.clau] = 'https://drive.google.com/file/d/' + a.pdf + '/view';
+  desar(d);
+  console.log('PUBLICAT (només PDF)  ' + a.clau + '  ' + a.mes);
+}
+
 var ordre = process.argv[2];
 if (ordre === 'estat') estat();
 else if (ordre === 'afegeix') afegeix();
 else if (ordre === 'nota') nota();
-else { console.error('Ordres: estat | afegeix | nota'); process.exit(2); }
+else if (ordre === 'pdf') pdf();
+else { console.error('Ordres: estat | afegeix | nota | pdf'); process.exit(2); }

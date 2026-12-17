@@ -86,6 +86,14 @@ function actualitzar(forcar, deZero) {
     var f = pendents[i], v = varianteDelNom(f.getName());
     Logger.log('Llegint ' + f.getName() + '  [' + (origens[f.getId()] || '?') + ']  →  ' + v.clau);
     try {
+      if (v.nomesPdf) {
+        // Diabètics: només l'enllaç al PDF, sense llegir-ne cap plat (porten les
+        // racions d'hidrats i no s'han de copiar). Decidit per en Pol el 17/12/2026.
+        dades.dietes[v.clau] = { nom: v.nom, ordre: v.ordre };
+        dades.pdfs[mesDelNom(f.getName()) + '|' + v.clau] = f.getUrl();
+        vistos[f.getId()] = String(f.getLastUpdated().getTime());
+        continue;
+      }
       var r = parsejarMenu(extreureText(f));
       aplicarNotes(r.dies);
       dades.dietes[v.clau] = { nom: v.nom, ordre: v.ordre };
@@ -106,7 +114,11 @@ function actualitzar(forcar, deZero) {
   // Fora les dietes que ja no tenen cap dia, perquè no quedin botons orfes
   var vives = {};
   Object.keys(dades.dies).forEach(function (d) { Object.keys(dades.dies[d]).forEach(function (c) { vives[c] = 1; }); });
+  // Les dietes «només PDF» (diabètics) no tenen dies: viuen mentre tinguin un PDF recent.
+  Object.keys(dades.pdfs).forEach(function (k) { var p = k.split('|'); if (p[0] >= limit.slice(0, 7)) vives[p[1]] = 1; });
   Object.keys(dades.dietes).forEach(function (c) { if (!vives[c]) delete dades.dietes[c]; });
+  // Cap PDF d'una dieta que ja no hi és: el validador del web de l'escola el rebutjaria.
+  Object.keys(dades.pdfs).forEach(function (k) { if (!dades.dietes[k.split('|')[1]]) delete dades.pdfs[k]; });
 
   dades.actualitzat = new Date().toISOString();
   escriureAGitHub(dades);
@@ -331,6 +343,16 @@ function varianteDelNom(nom) {
   // Trec el tros "ESCORIAL-NOVEMBRE 2026" perquè no confongui la cerca
   var resta = base.replace(RE_NOM, ' ').replace(/escorial/i, ' ');
 
+  // Diabètics (des de gener de 2027): «Diabètic 5R», «Diabètic 6,5R sense porc»...
+  // Van primer perquè un «Diabètic sense gluten» no es llegeixi com a sense gluten.
+  var diab = resta.match(/diab[eè]tic\w*\s*(.*)$/i);
+  if (diab) {
+    var quin = diab[1].replace(/\(\d+\)/g, '').trim();
+    return { clau: (llar ? 'llar-' : '') + 'diabetic' + (quin ? '-' + clauDeText(quin) : ''),
+             nom: (llar ? 'Llar · ' : '') + 'Diabètic' + (quin ? ' ' + quin : ''),
+             ordre: (llar ? 100 : 0) + 60, nomesPdf: true };
+  }
+
   for (var i = 0; i < DIETES.length; i++) {
     if (DIETES[i].re.test(resta)) {
       return { clau: (llar ? 'llar-' : '') + DIETES[i].clau,
@@ -348,6 +370,13 @@ function varianteDelNom(nom) {
              ordre: (llar ? 100 : 0) + 50 };
   }
   return { clau: llar ? 'llar-general' : 'general', nom: (llar ? 'Llar · ' : '') + 'General', ordre: llar ? 100 : 0 };
+}
+
+/** 'ESCORIAL-GENER 2027_Diabètic 5R.pdf' → '2027-01' */
+function mesDelNom(nom) {
+  var m = String(nom).match(RE_NOM);
+  var mes = MESOS.indexOf(m[1].toUpperCase().replace('MARC', 'MARÇ'));
+  return m[0].match(/20\d\d/)[0] + '-' + String(mes + 1).padStart(2, '0');
 }
 
 function clauDeText(s) {

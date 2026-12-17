@@ -9,7 +9,7 @@
   var MESOS = ['gener', 'febrer', 'març', 'abril', 'maig', 'juny', 'juliol', 'agost', 'setembre', 'octubre', 'novembre', 'desembre'];
   var DIES = ['Dilluns', 'Dimarts', 'Dimecres', 'Dijous', 'Divendres'];
   var $ = function (id) { return document.getElementById(id); };
-  var dades, dieta, dilluns, dillunsPerDefecte, setmanes = [], interaccio = false;
+  var dades, dieta, dilluns, dillunsPerDefecte, setmanes = [], interaccio = false, ambPlats = {};
 
   function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function sumaDies(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
@@ -32,6 +32,9 @@
     return 'Setmana del';
   }
   function esDietaDAllergia(clau) { return /^sense-/.test(clau); }
+  // Dietes «només PDF» (els diabètics): no en publiquem cap plat, perquè porten
+  // les racions d'hidrats i s'han de llegir al PDF oficial, sense copiar res.
+  function nomesPdf(clau) { return !ambPlats[clau]; }
 
   function menuDe(k) { return (dades.dies[k] || {})[dieta]; }
   function estat(p) {
@@ -46,6 +49,8 @@
     var kAvui = iso(new Date()), h = '', algun = false;
     $('quina').textContent = quinaSetmana();
     $('titol').textContent = titolSetmana(dilluns);
+    var mesDimecres = iso(sumaDies(dilluns, 2)).slice(0, 7);
+    var url = dades.pdfs && dades.pdfs[mesDimecres + '|' + dieta];
 
     for (var i = 0; i < 5; i++) {
       var d = sumaDies(dilluns, i), k = iso(d), p = menuDe(k), e = estat(p);
@@ -70,15 +75,25 @@
       h += '<li class="' + cls + '"' + (k === kAvui ? ' aria-current="date"' : '') + '>' + cap + cos + '</li>';
     }
     if (!algun) h = '<li class="buit"><strong>El menú d\'aquesta setmana encara no s\'ha publicat</strong>L\'empresa del menjador el publica a final de cada mes, per al mes que ve.</li>';
+    if (nomesPdf(dieta)) h = caixaNomesPdf(url, +mesDimecres.slice(5) - 1);
     $('dies').innerHTML = h;
 
     var i0 = setmanes.indexOf(iso(dilluns));
     $('ant').disabled = i0 <= 0 && !(setmanes.length && iso(dilluns) > setmanes[0]);
     $('seg').disabled = i0 >= setmanes.length - 1 && !(setmanes.length && iso(dilluns) < setmanes[setmanes.length - 1]);
 
-    var url = dades.pdfs && dades.pdfs[iso(sumaDies(dilluns, 2)).slice(0, 7) + '|' + dieta];
-    $('pdf').hidden = !url;
+    $('pdf').hidden = !url || nomesPdf(dieta);
     if (url) $('pdf').href = url;
+  }
+
+  function caixaNomesPdf(url, mes) {
+    var diab = /^(llar-)?diabetic/.test(dieta);
+    var per = diab ? 'El menú diabètic porta les racions d\'hidrats de carboni de cada plat. ' : '';
+    if (!url) return '<li class="buit"><strong>Aquest menú es consulta en PDF</strong>' + per +
+      'El ' + deMes(mes) + ' encara no s\'ha publicat.</li>';
+    return '<li class="buit nomes-pdf"><strong>Aquest menú es consulta en PDF</strong><p>' +
+      (diab ? per + 'Les trobareu exactes al PDF oficial del mes.' : 'Aquesta dieta només es publica en PDF.') + '</p>' +
+      '<a class="boto ple" href="' + esc(url) + '" target="_blank" rel="noopener">Obre el menú en PDF</a></li>';
   }
 
   // ---------- les dietes ----------
@@ -121,6 +136,8 @@
     var vistes = {};
     Object.keys(d.dies).forEach(function (k) { var p = k.split('-'); vistes[iso(dillunsDe(new Date(+p[0], p[1] - 1, +p[2])))] = 1; });
     setmanes = Object.keys(vistes).sort();
+    ambPlats = {};
+    Object.keys(d.dies).forEach(function (k) { Object.keys(d.dies[k]).forEach(function (c) { ambPlats[c] = 1; }); });
     var par = new URLSearchParams(location.search).get('menu'), guardada = null;
     try { guardada = localStorage.getItem('menu-dieta'); } catch (e) {}
     dieta = par || guardada || 'general';
