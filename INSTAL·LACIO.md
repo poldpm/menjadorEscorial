@@ -7,7 +7,9 @@
 > - Es publica com les altres apps de l'escola: el paquet va a l'equip d'IA
 >   (`poldpm/apps-rebudes#23`), que el porta a `poldpm/web-escola`
 >   (`apps/menu-menjador/`), i en Pol l'aprova a Publicacions.
-> - Els menús nous hi arriben **sols, cada hora**: a `web-escola`, la tasca
+> - Els menús nous hi arriben **sols, cada quart d'hora** (des del 17/12/2026,
+>   web-escola#114; GitHub se'n salta moltes i abans, amb una per hora, podia
+>   trigar gairebé un dia): a `web-escola`, la tasca
 >   `actualitza-menus.yml` baixa el `menus.json` d'aquest repositori, el
 >   comprova (`eines/valida-menus.js`) i puja només aquest fitxer. L'Apps
 >   Script no canvia: continua desant aquí. Per això l'opció A d'aquí sota
@@ -22,7 +24,7 @@
 >   - L'`index.html` d'aquí només redirigeix a la nova adreça (conserva la
 >     dieta i la setmana de l'enllaç, amb `redirigeix.js`). `_config.yml` fa
 >     que GitHub Pages no publiqui `web/`.
->   - `menus.json` es queda aquí: és l'original que llegeix la tasca de cada hora.
+>   - `menus.json` es queda aquí: és l'original que llegeix la tasca de cada quart d'hora.
 
 Pàgina del servei de menjador de Vedruna Escorial Vic. És HTML, CSS i JavaScript
 normals: no necessita cap servidor d'aplicacions, ni base de dades, ni cap

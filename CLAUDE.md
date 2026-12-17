@@ -31,5 +31,7 @@ llegit malament i ho llegeixen famílies amb al·lèrgies.
   En Pol l'aprova a Publicacions.
 - L'`index.html` de l'arrel només redirigeix a la nova adreça.
 - `menus.json` es continua actualitzant aquí (Apps Script i `eines/publica.js`).
-  Una tasca de `web-escola` el porta sola al web de l'escola cada hora.
+  Una tasca de `web-escola` el porta sola al web de l'escola cada quart d'hora
+  (GitHub se'n salta moltes: si ha d'arribar al moment, es pot llançar a mà amb
+  `gh api -X POST repos/poldpm/web-escola/actions/workflows/actualitza-menus.yml/dispatches -f ref=main`).
   Més detalls a `INSTAL·LACIO.md`.
